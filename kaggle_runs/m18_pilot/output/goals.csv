@@ -1,0 +1,9 @@
+method,exact,wer,exact_reached,wer_reached,both
+Beam50,75.0,4.479166666666667,False,False,False
+Robust,78.54166666666667,3.9236111111111107,False,False,False
+M17,79.58333333333333,3.611111111111111,False,False,False
+Attention CTC,77.29166666666667,4.270833333333333,False,False,False
+Attention contrast,77.5,4.236111111111111,False,False,False
+CTC fusion,79.58333333333333,3.75,False,False,False
+Reranked,79.58333333333333,3.715277777777778,False,False,False
+M18,79.58333333333333,3.715277777777778,False,False,False

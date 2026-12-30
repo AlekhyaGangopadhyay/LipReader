@@ -1,0 +1,43 @@
+method,wrong_words,sentences
+M17,0,7132
+M17,1,2386
+M17,2,404
+M17,3,33
+M17,4,17
+M17,5,2
+M17,6,1
+Late tuning,0,6863
+Late tuning,1,2586
+Late tuning,2,451
+Late tuning,3,51
+Late tuning,4,17
+Late tuning,5,7
+Late tuning,6,0
+Full tuning,0,7086
+Full tuning,1,2423
+Full tuning,2,410
+Full tuning,3,38
+Full tuning,4,9
+Full tuning,5,8
+Full tuning,6,1
+Full BN,0,7109
+Full BN,1,2399
+Full BN,2,410
+Full BN,3,38
+Full BN,4,13
+Full BN,5,6
+Full BN,6,0
+Tuned ensemble,0,7127
+Tuned ensemble,1,2390
+Tuned ensemble,2,405
+Tuned ensemble,3,34
+Tuned ensemble,4,11
+Tuned ensemble,5,8
+Tuned ensemble,6,0
+M20,0,7225
+M20,1,2317
+M20,2,387
+M20,3,25
+M20,4,17
+M20,5,3
+M20,6,1

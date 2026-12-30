@@ -1,0 +1,3 @@
+control,candidate,n,changed,fixed,broken,net,gain_pp,both_right,both_wrong
+Redistributed,M17,7495,1425,610,594,16,0.21347565043361438,5340,951
+Mean logits,M17,7495,1413,636,549,87,1.1607738492328212,5314,996

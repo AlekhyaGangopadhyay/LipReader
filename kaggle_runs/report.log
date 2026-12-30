@@ -1,0 +1,20 @@
+study 7495 paired rows 1499 unique clips
+M15B vs Beam50 {'unchanged_status': 6964, 'fixed': 372, 'broken': 159}
+Mean logits    exact 78.225%   WER 3.987%
+M15B           exact 78.091%   WER 4.016%
+Robust         exact 77.611%   WER 4.101%
+Sequence       exact 77.157%   WER 4.199%
+Pair           exact 75.262%   WER 4.646%
+Beam50         exact 75.249%   WER 4.654%
+Risk           exact 74.888%   WER 4.726%
+Greedy50       exact 73.155%   WER 5.223%
+test 9975 paired rows 1995 unique clips
+M15B vs Beam50 {'unchanged_status': 9133, 'fixed': 599, 'broken': 243}
+Mean logits    exact 70.692%   WER 5.776%
+M15B           exact 70.551%   WER 5.818%
+Robust         exact 70.029%   WER 5.942%
+Sequence       exact 69.406%   WER 6.069%
+Risk           exact 67.221%   WER 6.668%
+Pair           exact 67.121%   WER 6.632%
+Beam50         exact 66.980%   WER 6.642%
+Greedy50       exact 64.693%   WER 7.409%

@@ -1,0 +1,31 @@
+# Local environments and generated caches
+/.english_env/
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+/kaggle_runs/submission.lock
+
+# Local credentials
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+access_token
+*.pem
+*.key
+
+# Locally recorded webcam sessions and personal adapters
+/.m8_profiles/
+personal.pt
+/english_pilot/session1/
+/english_pilot/session2/
+/english_pilot/cpu_results/
+/english_results/
+*.mp4
+*.mov
+*.avi
+*.webm
+*.wav

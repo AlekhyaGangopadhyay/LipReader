@@ -1,0 +1,4 @@
+short,s1,s2,s20,s22,source
+User padding,8.78,3.45,6.49,3.99,https://www.ecva.net/papers/eccv_2022/papers_ECCV/papers/136960567.pdf#page=10
+Hidden units,4.78,2.53,4.38,2.68,https://bmvc2022.mpi-inf.mpg.de/BMVC2023/0146_supp.pdf#page=3
+Prompt tuning,5.08,2.24,5.13,2.80,https://arxiv.org/pdf/2302.08102#page=7

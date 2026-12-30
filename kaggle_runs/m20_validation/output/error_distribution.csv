@@ -1,0 +1,106 @@
+method,wrong_words,sentences
+M17,0,2363
+M17,1,582
+M17,2,49
+M17,3,4
+M17,4,0
+M17,5,0
+M17,6,0
+M18,0,2351
+M18,1,596
+M18,2,43
+M18,3,8
+M18,4,0
+M18,5,0
+M18,6,0
+Letter only,0,2368
+Letter only,1,578
+Letter only,2,46
+Letter only,3,6
+Letter only,4,0
+Letter only,5,0
+Letter only,6,0
+Source only,0,2378
+Source only,1,571
+Source only,2,44
+Source only,3,5
+Source only,4,0
+Source only,5,0
+Source only,6,0
+Adapted only,0,2375
+Adapted only,1,572
+Adapted only,2,46
+Adapted only,3,5
+Adapted only,4,0
+Adapted only,5,0
+Adapted only,6,0
+GRU only,0,2371
+GRU only,1,576
+GRU only,2,47
+GRU only,3,4
+GRU only,4,0
+GRU only,5,0
+GRU only,6,0
+Two specialists,0,2374
+Two specialists,1,575
+Two specialists,2,44
+Two specialists,3,5
+Two specialists,4,0
+Two specialists,5,0
+Two specialists,6,0
+Sequence ensemble,0,2362
+Sequence ensemble,1,582
+Sequence ensemble,2,47
+Sequence ensemble,3,7
+Sequence ensemble,4,0
+Sequence ensemble,5,0
+Sequence ensemble,6,0
+Combined,0,2376
+Combined,1,574
+Combined,2,41
+Combined,3,7
+Combined,4,0
+Combined,5,0
+Combined,6,0
+M19,0,2380
+M19,1,568
+M19,2,43
+M19,3,7
+M19,4,0
+M19,5,0
+M19,6,0
+Late tuning,0,2315
+Late tuning,1,613
+Late tuning,2,60
+Late tuning,3,10
+Late tuning,4,0
+Late tuning,5,0
+Late tuning,6,0
+Full tuning,0,2364
+Full tuning,1,571
+Full tuning,2,54
+Full tuning,3,9
+Full tuning,4,0
+Full tuning,5,0
+Full tuning,6,0
+Full BN,0,2384
+Full BN,1,560
+Full BN,2,49
+Full BN,3,5
+Full BN,4,0
+Full BN,5,0
+Full BN,6,0
+Tuned ensemble,0,2383
+Tuned ensemble,1,556
+Tuned ensemble,2,52
+Tuned ensemble,3,7
+Tuned ensemble,4,0
+Tuned ensemble,5,0
+Tuned ensemble,6,0
+M20,0,2392
+M20,1,554
+M20,2,46
+M20,3,6
+M20,4,0
+M20,5,0
+M20,6,0

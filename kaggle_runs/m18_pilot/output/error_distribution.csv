@@ -1,0 +1,57 @@
+method,wrong_words,sentences
+Beam50,0,360
+Beam50,1,112
+Beam50,2,7
+Beam50,3,1
+Beam50,4,0
+Beam50,5,0
+Beam50,6,0
+Robust,0,377
+Robust,1,93
+Robust,2,10
+Robust,3,0
+Robust,4,0
+Robust,5,0
+Robust,6,0
+M17,0,382
+M17,1,92
+M17,2,6
+M17,3,0
+M17,4,0
+M17,5,0
+M17,6,0
+Attention CTC,0,371
+Attention CTC,1,95
+Attention CTC,2,14
+Attention CTC,3,0
+Attention CTC,4,0
+Attention CTC,5,0
+Attention CTC,6,0
+Attention contrast,0,372
+Attention contrast,1,94
+Attention contrast,2,14
+Attention contrast,3,0
+Attention contrast,4,0
+Attention contrast,5,0
+Attention contrast,6,0
+CTC fusion,0,382
+CTC fusion,1,88
+CTC fusion,2,10
+CTC fusion,3,0
+CTC fusion,4,0
+CTC fusion,5,0
+CTC fusion,6,0
+Reranked,0,382
+Reranked,1,89
+Reranked,2,9
+Reranked,3,0
+Reranked,4,0
+Reranked,5,0
+Reranked,6,0
+M18,0,382
+M18,1,89
+M18,2,9
+M18,3,0
+M18,4,0
+M18,5,0
+M18,6,0

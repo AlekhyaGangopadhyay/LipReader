@@ -1,0 +1,265 @@
+[{"stream_name":"stderr","time":6.691884984,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.691960587,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.691970708,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.691974985,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.229485265,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.229513037,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.229517603,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.229522749,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.271749531,"data":"[   0.0s] M17 | GRID | offline\n"}
+,{"stream_name":"stdout","time":8.272813018,"data":"[   0.0s] study 5 enrollment draws per speaker\n"}
+,{"stream_name":"stdout","time":19.767285083,"data":"[  11.5s] GRID /kaggle/input/datasets/jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet/data\n"}
+,{"stream_name":"stdout","time":19.797963536,"data":"[  11.5s] Torch 2.11.0+cu130 device Tesla T4\n"}
+,{"stream_name":"stdout","time":20.846753686,"data":"[  12.6s] Verified original M1 /kaggle/input/datasets/alekhya7gangopadhyay/m10-grid-weights/m1_bilstm_best.pt\n"}
+,{"stream_name":"stdout","time":21.762247626,"data":"[  13.5s] Verified historical control /kaggle/input/notebooks/alekhya7gangopadhyay/m15b-grid-study\n"}
+,{"stream_name":"stdout","time":21.96923465,"data":"[  13.7s] s14 500 queries\n"}
+,{"stream_name":"stdout","time":21.9927221,"data":"[  13.7s] s25 500 queries\n"}
+,{"stream_name":"stdout","time":22.015341105,"data":"[  13.7s] s4 499 queries\n"}
+,{"stream_name":"stdout","time":22.054815471,"data":"[  13.8s] /kaggle/working/m17_study_511a162f63bde634 2448 videos | 7495 predictions per method\n"}
+,{"stream_name":"stdout","time":26.90124835,"data":"[  18.6s] Both decoders verified\n"}
+,{"stream_name":"stdout","time":27.256542799,"data":"[  19.0s] Legal path sum, gradient, CTC equivalence and ambiguous-word checks passed\n"}
+,{"stream_name":"stdout","time":27.650852422,"data":"[  19.4s] Using cached GRID features (2448, 1, 75, 512)\n"}
+,{"stream_name":"stdout","time":30.258725411,"data":"[  22.0s] Identity adapters verified on the frozen reader\n"}
+,{"stream_name":"stdout","time":30.861814786,"data":"[  22.6s] Trainable sequence parameters 936244\n"}
+,{"stream_name":"stdout","time":60.14767757,"data":"[  51.9s] s14 1 base step 25 CTC 0.1128\n"}
+,{"stream_name":"stdout","time":61.879023172,"data":"[  53.6s] s14 1 base step 50 CTC 0.0466\n"}
+,{"stream_name":"stdout","time":65.074834567,"data":"[  56.8s] s14 1 risk step 25 CTC 0.1104\n"}
+,{"stream_name":"stdout","time":68.243557462,"data":"[  60.0s] s14 1 risk step 50 CTC 0.0454\n"}
+,{"stream_name":"stdout","time":69.094314075,"data":"[  60.8s] s14 1 sequence final training CTC 0.0139\n"}
+,{"stream_name":"stdout","time":69.861314894,"data":"[  61.6s] s14 1 robust final training CTC 0.0576\n"}
+,{"stream_name":"stdout","time":71.206968635,"data":"[  62.9s] s14 1 Redistributed correct 377 vs 380\n"}
+,{"stream_name":"stdout","time":74.008630912,"data":"[  65.7s] s14 1 base step 25 CTC 0.1542\n"}
+,{"stream_name":"stdout","time":75.66088494,"data":"[  67.4s] s14 1 base step 50 CTC 0.0638\n"}
+,{"stream_name":"stdout","time":78.794635163,"data":"[  70.5s] s14 1 risk step 25 CTC 0.1569\n"}
+,{"stream_name":"stdout","time":81.97427609,"data":"[  73.7s] s14 1 risk step 50 CTC 0.0637\n"}
+,{"stream_name":"stdout","time":82.708978613,"data":"[  74.4s] s14 1 sequence final training CTC 0.016\n"}
+,{"stream_name":"stdout","time":83.475897179,"data":"[  75.2s] s14 1 robust final training CTC 0.0382\n"}
+,{"stream_name":"stdout","time":84.803975559,"data":"[  76.5s] s14 1 M17 correct 386 vs 380\n"}
+,{"stream_name":"stdout","time":88.163747798,"data":"[  79.9s] s14 2 base step 25 CTC 0.1567\n"}
+,{"stream_name":"stdout","time":89.817492432,"data":"[  81.5s] s14 2 base step 50 CTC 0.0648\n"}
+,{"stream_name":"stdout","time":93.118314781,"data":"[  84.8s] s14 2 risk step 25 CTC 0.1545\n"}
+,{"stream_name":"stdout","time":96.274852545,"data":"[  88.0s] s14 2 risk step 50 CTC 0.0604\n"}
+,{"stream_name":"stdout","time":97.017226114,"data":"[  88.7s] s14 2 sequence final training CTC 0.0188\n"}
+,{"stream_name":"stdout","time":97.782064481,"data":"[  89.5s] s14 2 robust final training CTC 0.1154\n"}
+,{"stream_name":"stdout","time":99.091010304,"data":"[  90.8s] s14 2 Redistributed correct 398 vs 388\n"}
+,{"stream_name":"stdout","time":101.15796804,"data":"[  92.9s] s14 2 base step 25 CTC 0.1523\n"}
+,{"stream_name":"stdout","time":102.807023873,"data":"[  94.5s] s14 2 base step 50 CTC 0.0577\n"}
+,{"stream_name":"stdout","time":105.980824583,"data":"[  97.7s] s14 2 risk step 25 CTC 0.1467\n"}
+,{"stream_name":"stdout","time":109.142278612,"data":"[ 100.9s] s14 2 risk step 50 CTC 0.0499\n"}
+,{"stream_name":"stdout","time":109.878473091,"data":"[ 101.6s] s14 2 sequence final training CTC 0.0197\n"}
+,{"stream_name":"stdout","time":110.646291172,"data":"[ 102.4s] s14 2 robust final training CTC 0.0462\n"}
+,{"stream_name":"stdout","time":111.982603341,"data":"[ 103.7s] s14 2 M17 correct 389 vs 388\n"}
+,{"stream_name":"stdout","time":115.075348949,"data":"[ 106.8s] s14 3 base step 25 CTC 0.1284\n"}
+,{"stream_name":"stdout","time":116.704014454,"data":"[ 108.4s] s14 3 base step 50 CTC 0.0481\n"}
+,{"stream_name":"stdout","time":119.859369073,"data":"[ 111.6s] s14 3 risk step 25 CTC 0.1174\n"}
+,{"stream_name":"stdout","time":123.061122118,"data":"[ 114.8s] s14 3 risk step 50 CTC 0.0454\n"}
+,{"stream_name":"stdout","time":123.820177016,"data":"[ 115.5s] s14 3 sequence final training CTC 0.0203\n"}
+,{"stream_name":"stdout","time":124.58412721,"data":"[ 116.3s] s14 3 robust final training CTC 0.0513\n"}
+,{"stream_name":"stdout","time":125.90214146,"data":"[ 117.6s] s14 3 Redistributed correct 390 vs 386\n"}
+,{"stream_name":"stdout","time":127.553190182,"data":"[ 119.3s] s14 3 base step 25 CTC 0.1676\n"}
+,{"stream_name":"stdout","time":129.188960162,"data":"[ 120.9s] s14 3 base step 50 CTC 0.0665\n"}
+,{"stream_name":"stdout","time":132.358006093,"data":"[ 124.1s] s14 3 risk step 25 CTC 0.1576\n"}
+,{"stream_name":"stdout","time":135.508102697,"data":"[ 127.2s] s14 3 risk step 50 CTC 0.0615\n"}
+,{"stream_name":"stdout","time":136.264087518,"data":"[ 128.0s] s14 3 sequence final training CTC 0.0166\n"}
+,{"stream_name":"stdout","time":137.048842327,"data":"[ 128.8s] s14 3 robust final training CTC 0.2005\n"}
+,{"stream_name":"stdout","time":138.369115456,"data":"[ 130.1s] s14 3 M17 correct 398 vs 386\n"}
+,{"stream_name":"stdout","time":141.434369574,"data":"[ 133.2s] s14 4 base step 25 CTC 0.1545\n"}
+,{"stream_name":"stdout","time":143.064499487,"data":"[ 134.8s] s14 4 base step 50 CTC 0.056\n"}
+,{"stream_name":"stdout","time":146.219701786,"data":"[ 137.9s] s14 4 risk step 25 CTC 0.153\n"}
+,{"stream_name":"stdout","time":149.37250794,"data":"[ 141.1s] s14 4 risk step 50 CTC 0.0569\n"}
+,{"stream_name":"stdout","time":150.127863582,"data":"[ 141.9s] s14 4 sequence final training CTC 0.0197\n"}
+,{"stream_name":"stdout","time":150.919619788,"data":"[ 142.6s] s14 4 robust final training CTC 0.1279\n"}
+,{"stream_name":"stdout","time":152.268433093,"data":"[ 144.0s] s14 4 Redistributed correct 390 vs 390\n"}
+,{"stream_name":"stdout","time":153.927052911,"data":"[ 145.6s] s14 4 base step 25 CTC 0.1552\n"}
+,{"stream_name":"stdout","time":155.573740548,"data":"[ 147.3s] s14 4 base step 50 CTC 0.0571\n"}
+,{"stream_name":"stdout","time":158.713201442,"data":"[ 150.4s] s14 4 risk step 25 CTC 0.1467\n"}
+,{"stream_name":"stdout","time":161.87460565,"data":"[ 153.6s] s14 4 risk step 50 CTC 0.0523\n"}
+,{"stream_name":"stdout","time":162.63871581,"data":"[ 154.4s] s14 4 sequence final training CTC 0.0227\n"}
+,{"stream_name":"stdout","time":163.434766108,"data":"[ 155.2s] s14 4 robust final training CTC 0.1022\n"}
+,{"stream_name":"stdout","time":164.743589106,"data":"[ 156.5s] s14 4 M17 correct 381 vs 390\n"}
+,{"stream_name":"stdout","time":167.798717014,"data":"[ 159.5s] s14 5 base step 25 CTC 0.117\n"}
+,{"stream_name":"stdout","time":169.451403011,"data":"[ 161.2s] s14 5 base step 50 CTC 0.0424\n"}
+,{"stream_name":"stdout","time":172.635868551,"data":"[ 164.4s] s14 5 risk step 25 CTC 0.1099\n"}
+,{"stream_name":"stdout","time":175.767175378,"data":"[ 167.5s] s14 5 risk step 50 CTC 0.0403\n"}
+,{"stream_name":"stdout","time":176.53167331,"data":"[ 168.3s] s14 5 sequence final training CTC 0.0184\n"}
+,{"stream_name":"stdout","time":177.329928769,"data":"[ 169.1s] s14 5 robust final training CTC 0.0728\n"}
+,{"stream_name":"stdout","time":178.643878037,"data":"[ 170.4s] s14 5 Redistributed correct 392 vs 377\n"}
+,{"stream_name":"stdout","time":180.286622721,"data":"[ 172.0s] s14 5 base step 25 CTC 0.134\n"}
+,{"stream_name":"stdout","time":181.978961083,"data":"[ 173.7s] s14 5 base step 50 CTC 0.05\n"}
+,{"stream_name":"stdout","time":185.173886077,"data":"[ 176.9s] s14 5 risk step 25 CTC 0.1312\n"}
+,{"stream_name":"stdout","time":188.323039876,"data":"[ 180.1s] s14 5 risk step 50 CTC 0.0513\n"}
+,{"stream_name":"stdout","time":189.103774362,"data":"[ 180.8s] s14 5 sequence final training CTC 0.015\n"}
+,{"stream_name":"stdout","time":189.913147225,"data":"[ 181.6s] s14 5 robust final training CTC 0.0432\n"}
+,{"stream_name":"stdout","time":191.26496769,"data":"[ 183.0s] s14 5 M17 correct 381 vs 377\n"}
+,{"stream_name":"stdout","time":220.748837616,"data":"[ 212.5s] s25 1 base step 25 CTC 0.0489\n"}
+,{"stream_name":"stdout","time":222.415980724,"data":"[ 214.1s] s25 1 base step 50 CTC 0.014\n"}
+,{"stream_name":"stdout","time":225.568498289,"data":"[ 217.3s] s25 1 risk step 25 CTC 0.0459\n"}
+,{"stream_name":"stdout","time":228.718357275,"data":"[ 220.4s] s25 1 risk step 50 CTC 0.0155\n"}
+,{"stream_name":"stdout","time":229.483452817,"data":"[ 221.2s] s25 1 sequence final training CTC 0.0163\n"}
+,{"stream_name":"stdout","time":230.280642081,"data":"[ 222.0s] s25 1 robust final training CTC 0.0502\n"}
+,{"stream_name":"stdout","time":231.627988212,"data":"[ 223.4s] s25 1 Redistributed correct 413 vs 402\n"}
+,{"stream_name":"stdout","time":234.396022064,"data":"[ 226.1s] s25 1 base step 25 CTC 0.0674\n"}
+,{"stream_name":"stdout","time":236.064386565,"data":"[ 227.8s] s25 1 base step 50 CTC 0.0216\n"}
+,{"stream_name":"stdout","time":239.208654105,"data":"[ 230.9s] s25 1 risk step 25 CTC 0.0642\n"}
+,{"stream_name":"stdout","time":242.403012541,"data":"[ 234.1s] s25 1 risk step 50 CTC 0.0223\n"}
+,{"stream_name":"stdout","time":243.177947788,"data":"[ 234.9s] s25 1 sequence final training CTC 0.0106\n"}
+,{"stream_name":"stdout","time":243.982847861,"data":"[ 235.7s] s25 1 robust final training CTC 0.051\n"}
+,{"stream_name":"stdout","time":245.273731503,"data":"[ 237.0s] s25 1 M17 correct 419 vs 402\n"}
+,{"stream_name":"stdout","time":248.903603589,"data":"[ 240.6s] s25 2 base step 25 CTC 0.0711\n"}
+,{"stream_name":"stdout","time":250.530128056,"data":"[ 242.3s] s25 2 base step 50 CTC 0.0263\n"}
+,{"stream_name":"stdout","time":253.717810113,"data":"[ 245.4s] s25 2 risk step 25 CTC 0.0668\n"}
+,{"stream_name":"stdout","time":256.843182123,"data":"[ 248.6s] s25 2 risk step 50 CTC 0.0241\n"}
+,{"stream_name":"stdout","time":257.628029789,"data":"[ 249.4s] s25 2 sequence final training CTC 0.0193\n"}
+,{"stream_name":"stdout","time":258.43828068,"data":"[ 250.2s] s25 2 robust final training CTC 0.0597\n"}
+,{"stream_name":"stdout","time":259.748130198,"data":"[ 251.5s] s25 2 Redistributed correct 410 vs 407\n"}
+,{"stream_name":"stdout","time":261.831383408,"data":"[ 253.6s] s25 2 base step 25 CTC 0.0822\n"}
+,{"stream_name":"stdout","time":263.465276952,"data":"[ 255.2s] s25 2 base step 50 CTC 0.0295\n"}
+,{"stream_name":"stdout","time":266.644139848,"data":"[ 258.4s] s25 2 risk step 25 CTC 0.0794\n"}
+,{"stream_name":"stdout","time":269.800242716,"data":"[ 261.5s] s25 2 risk step 50 CTC 0.0271\n"}
+,{"stream_name":"stdout","time":270.568693655,"data":"[ 262.3s] s25 2 sequence final training CTC 0.0155\n"}
+,{"stream_name":"stdout","time":271.384317956,"data":"[ 263.1s] s25 2 robust final training CTC 0.0849\n"}
+,{"stream_name":"stdout","time":272.689123806,"data":"[ 264.4s] s25 2 M17 correct 402 vs 407\n"}
+,{"stream_name":"stdout","time":275.773507209,"data":"[ 267.5s] s25 3 base step 25 CTC 0.095\n"}
+,{"stream_name":"stdout","time":277.432044199,"data":"[ 269.2s] s25 3 base step 50 CTC 0.03\n"}
+,{"stream_name":"stdout","time":280.581488457,"data":"[ 272.3s] s25 3 risk step 25 CTC 0.0928\n"}
+,{"stream_name":"stdout","time":283.760701711,"data":"[ 275.5s] s25 3 risk step 50 CTC 0.0291\n"}
+,{"stream_name":"stdout","time":284.510285266,"data":"[ 276.2s] s25 3 sequence final training CTC 0.0122\n"}
+,{"stream_name":"stdout","time":285.301199355,"data":"[ 277.0s] s25 3 robust final training CTC 0.0413\n"}
+,{"stream_name":"stdout","time":286.610040899,"data":"[ 278.3s] s25 3 Redistributed correct 409 vs 391\n"}
+,{"stream_name":"stdout","time":288.368375759,"data":"[ 280.1s] s25 3 base step 25 CTC 0.0619\n"}
+,{"stream_name":"stdout","time":290.0061537,"data":"[ 281.7s] s25 3 base step 50 CTC 0.0179\n"}
+,{"stream_name":"stdout","time":293.21024316,"data":"[ 284.9s] s25 3 risk step 25 CTC 0.0593\n"}
+,{"stream_name":"stdout","time":296.363391275,"data":"[ 288.1s] s25 3 risk step 50 CTC 0.0185\n"}
+,{"stream_name":"stdout","time":297.115136155,"data":"[ 288.8s] s25 3 sequence final training CTC 0.0173\n"}
+,{"stream_name":"stdout","time":297.902686076,"data":"[ 289.6s] s25 3 robust final training CTC 0.0392\n"}
+,{"stream_name":"stdout","time":299.216027522,"data":"[ 290.9s] s25 3 M17 correct 411 vs 391\n"}
+,{"stream_name":"stdout","time":302.29761131,"data":"[ 294.0s] s25 4 base step 25 CTC 0.0589\n"}
+,{"stream_name":"stdout","time":303.936880905,"data":"[ 295.7s] s25 4 base step 50 CTC 0.0204\n"}
+,{"stream_name":"stdout","time":307.088393951,"data":"[ 298.8s] s25 4 risk step 25 CTC 0.0608\n"}
+,{"stream_name":"stdout","time":310.224159361,"data":"[ 302.0s] s25 4 risk step 50 CTC 0.0209\n"}
+,{"stream_name":"stdout","time":310.990470451,"data":"[ 302.7s] s25 4 sequence final training CTC 0.0138\n"}
+,{"stream_name":"stdout","time":311.80297981,"data":"[ 303.5s] s25 4 robust final training CTC 0.0605\n"}
+,{"stream_name":"stdout","time":313.107699286,"data":"[ 304.8s] s25 4 Redistributed correct 415 vs 416\n"}
+,{"stream_name":"stdout","time":314.776040605,"data":"[ 306.5s] s25 4 base step 25 CTC 0.0732\n"}
+,{"stream_name":"stdout","time":316.429528805,"data":"[ 308.2s] s25 4 base step 50 CTC 0.0292\n"}
+,{"stream_name":"stdout","time":319.581756407,"data":"[ 311.3s] s25 4 risk step 25 CTC 0.0732\n"}
+,{"stream_name":"stdout","time":322.749987963,"data":"[ 314.5s] s25 4 risk step 50 CTC 0.0252\n"}
+,{"stream_name":"stdout","time":323.533077952,"data":"[ 315.3s] s25 4 sequence final training CTC 0.0154\n"}
+,{"stream_name":"stdout","time":324.346645859,"data":"[ 316.1s] s25 4 robust final training CTC 0.0562\n"}
+,{"stream_name":"stdout","time":325.651714832,"data":"[ 317.4s] s25 4 M17 correct 420 vs 416\n"}
+,{"stream_name":"stdout","time":328.674936536,"data":"[ 320.4s] s25 5 base step 25 CTC 0.0567\n"}
+,{"stream_name":"stdout","time":330.304508482,"data":"[ 322.0s] s25 5 base step 50 CTC 0.0174\n"}
+,{"stream_name":"stdout","time":333.516744048,"data":"[ 325.2s] s25 5 risk step 25 CTC 0.0546\n"}
+,{"stream_name":"stdout","time":336.6447131,"data":"[ 328.4s] s25 5 risk step 50 CTC 0.0176\n"}
+,{"stream_name":"stdout","time":337.416242419,"data":"[ 329.1s] s25 5 sequence final training CTC 0.0118\n"}
+,{"stream_name":"stdout","time":338.215819103,"data":"[ 329.9s] s25 5 robust final training CTC 0.043\n"}
+,{"stream_name":"stdout","time":339.511890403,"data":"[ 331.2s] s25 5 Redistributed correct 411 vs 402\n"}
+,{"stream_name":"stdout","time":341.197891861,"data":"[ 332.9s] s25 5 base step 25 CTC 0.0902\n"}
+,{"stream_name":"stdout","time":342.833241881,"data":"[ 334.6s] s25 5 base step 50 CTC 0.0319\n"}
+,{"stream_name":"stdout","time":345.987304639,"data":"[ 337.7s] s25 5 risk step 25 CTC 0.0852\n"}
+,{"stream_name":"stdout","time":349.129367613,"data":"[ 340.9s] s25 5 risk step 50 CTC 0.0291\n"}
+,{"stream_name":"stdout","time":349.892682619,"data":"[ 341.6s] s25 5 sequence final training CTC 0.0153\n"}
+,{"stream_name":"stdout","time":350.68166846,"data":"[ 342.4s] s25 5 robust final training CTC 0.0475\n"}
+,{"stream_name":"stdout","time":352.011040327,"data":"[ 343.7s] s25 5 M17 correct 410 vs 402\n"}
+,{"stream_name":"stdout","time":379.275150766,"data":"[ 371.0s] s4 1 base step 25 CTC 0.1229\n"}
+,{"stream_name":"stdout","time":380.903989396,"data":"[ 372.6s] s4 1 base step 50 CTC 0.0514\n"}
+,{"stream_name":"stdout","time":384.0774038,"data":"[ 375.8s] s4 1 risk step 25 CTC 0.1174\n"}
+,{"stream_name":"stdout","time":387.220109185,"data":"[ 378.9s] s4 1 risk step 50 CTC 0.0402\n"}
+,{"stream_name":"stdout","time":387.983615745,"data":"[ 379.7s] s4 1 sequence final training CTC 0.0254\n"}
+,{"stream_name":"stdout","time":388.769409703,"data":"[ 380.5s] s4 1 robust final training CTC 0.0577\n"}
+,{"stream_name":"stdout","time":390.063869938,"data":"[ 381.8s] s4 1 Redistributed correct 378 vs 371\n"}
+,{"stream_name":"stdout","time":392.762706684,"data":"[ 384.5s] s4 1 base step 25 CTC 0.1416\n"}
+,{"stream_name":"stdout","time":394.399042651,"data":"[ 386.1s] s4 1 base step 50 CTC 0.0611\n"}
+,{"stream_name":"stdout","time":397.588976699,"data":"[ 389.3s] s4 1 risk step 25 CTC 0.1358\n"}
+,{"stream_name":"stdout","time":400.76357936,"data":"[ 392.5s] s4 1 risk step 50 CTC 0.0522\n"}
+,{"stream_name":"stdout","time":401.559287807,"data":"[ 393.3s] s4 1 sequence final training CTC 0.0241\n"}
+,{"stream_name":"stdout","time":402.376041394,"data":"[ 394.1s] s4 1 robust final training CTC 0.0765\n"}
+,{"stream_name":"stdout","time":403.688870104,"data":"[ 395.4s] s4 1 M17 correct 395 vs 371\n"}
+,{"stream_name":"stdout","time":407.410056462,"data":"[ 399.1s] s4 2 base step 25 CTC 0.1317\n"}
+,{"stream_name":"stdout","time":409.03259995,"data":"[ 400.8s] s4 2 base step 50 CTC 0.0507\n"}
+,{"stream_name":"stdout","time":412.233706652,"data":"[ 404.0s] s4 2 risk step 25 CTC 0.1222\n"}
+,{"stream_name":"stdout","time":415.356015929,"data":"[ 407.1s] s4 2 risk step 50 CTC 0.0442\n"}
+,{"stream_name":"stdout","time":416.144851953,"data":"[ 407.9s] s4 2 sequence final training CTC 0.0164\n"}
+,{"stream_name":"stdout","time":416.961205398,"data":"[ 408.7s] s4 2 robust final training CTC 0.1195\n"}
+,{"stream_name":"stdout","time":418.273413546,"data":"[ 410.0s] s4 2 Redistributed correct 388 vs 392\n"}
+,{"stream_name":"stdout","time":420.145947711,"data":"[ 411.9s] s4 2 base step 25 CTC 0.1445\n"}
+,{"stream_name":"stdout","time":421.850529838,"data":"[ 413.6s] s4 2 base step 50 CTC 0.0605\n"}
+,{"stream_name":"stdout","time":425.010561571,"data":"[ 416.7s] s4 2 risk step 25 CTC 0.1345\n"}
+,{"stream_name":"stdout","time":428.146873081,"data":"[ 419.9s] s4 2 risk step 50 CTC 0.0494\n"}
+,{"stream_name":"stdout","time":428.920895584,"data":"[ 420.7s] s4 2 sequence final training CTC 0.0229\n"}
+,{"stream_name":"stdout","time":429.720670434,"data":"[ 421.4s] s4 2 robust final training CTC 0.0501\n"}
+,{"stream_name":"stdout","time":431.043968026,"data":"[ 422.8s] s4 2 M17 correct 372 vs 392\n"}
+,{"stream_name":"stdout","time":434.254851029,"data":"[ 426.0s] s4 3 base step 25 CTC 0.122\n"}
+,{"stream_name":"stdout","time":435.895047373,"data":"[ 427.6s] s4 3 base step 50 CTC 0.0567\n"}
+,{"stream_name":"stdout","time":439.058194121,"data":"[ 430.8s] s4 3 risk step 25 CTC 0.1142\n"}
+,{"stream_name":"stdout","time":442.233263916,"data":"[ 434.0s] s4 3 risk step 50 CTC 0.0501\n"}
+,{"stream_name":"stdout","time":443.009347534,"data":"[ 434.7s] s4 3 sequence final training CTC 0.0236\n"}
+,{"stream_name":"stdout","time":443.787361821,"data":"[ 435.5s] s4 3 robust final training CTC 0.0751\n"}
+,{"stream_name":"stdout","time":445.09261874,"data":"[ 436.8s] s4 3 Redistributed correct 382 vs 391\n"}
+,{"stream_name":"stdout","time":446.817148308,"data":"[ 438.5s] s4 3 base step 25 CTC 0.1264\n"}
+,{"stream_name":"stdout","time":448.448370865,"data":"[ 440.2s] s4 3 base step 50 CTC 0.0461\n"}
+,{"stream_name":"stdout","time":451.65464166,"data":"[ 443.4s] s4 3 risk step 25 CTC 0.1155\n"}
+,{"stream_name":"stdout","time":454.789132647,"data":"[ 446.5s] s4 3 risk step 50 CTC 0.0412\n"}
+,{"stream_name":"stdout","time":455.542056041,"data":"[ 447.3s] s4 3 sequence final training CTC 0.0197\n"}
+,{"stream_name":"stdout","time":456.32762051,"data":"[ 448.1s] s4 3 robust final training CTC 0.0587\n"}
+,{"stream_name":"stdout","time":457.635419311,"data":"[ 449.4s] s4 3 M17 correct 397 vs 391\n"}
+,{"stream_name":"stdout","time":460.685478577,"data":"[ 452.4s] s4 4 base step 25 CTC 0.1203\n"}
+,{"stream_name":"stdout","time":462.369815274,"data":"[ 454.1s] s4 4 base step 50 CTC 0.0469\n"}
+,{"stream_name":"stdout","time":465.521272838,"data":"[ 457.3s] s4 4 risk step 25 CTC 0.1109\n"}
+,{"stream_name":"stdout","time":468.686151964,"data":"[ 460.4s] s4 4 risk step 50 CTC 0.0399\n"}
+,{"stream_name":"stdout","time":469.44654691,"data":"[ 461.2s] s4 4 sequence final training CTC 0.0175\n"}
+,{"stream_name":"stdout","time":470.239523458,"data":"[ 462.0s] s4 4 robust final training CTC 0.0726\n"}
+,{"stream_name":"stdout","time":471.589063009,"data":"[ 463.3s] s4 4 Redistributed correct 383 vs 375\n"}
+,{"stream_name":"stdout","time":473.245951115,"data":"[ 465.0s] s4 4 base step 25 CTC 0.1074\n"}
+,{"stream_name":"stdout","time":474.877706327,"data":"[ 466.6s] s4 4 base step 50 CTC 0.0459\n"}
+,{"stream_name":"stdout","time":478.0190747,"data":"[ 469.7s] s4 4 risk step 25 CTC 0.0977\n"}
+,{"stream_name":"stdout","time":481.204813934,"data":"[ 472.9s] s4 4 risk step 50 CTC 0.0387\n"}
+,{"stream_name":"stdout","time":481.984325999,"data":"[ 473.7s] s4 4 sequence final training CTC 0.0199\n"}
+,{"stream_name":"stdout","time":482.79187792,"data":"[ 474.5s] s4 4 robust final training CTC 0.0584\n"}
+,{"stream_name":"stdout","time":484.111179763,"data":"[ 475.8s] s4 4 M17 correct 392 vs 375\n"}
+,{"stream_name":"stdout","time":487.155446062,"data":"[ 478.9s] s4 5 base step 25 CTC 0.1133\n"}
+,{"stream_name":"stdout","time":488.794624783,"data":"[ 480.5s] s4 5 base step 50 CTC 0.0474\n"}
+,{"stream_name":"stdout","time":491.979262952,"data":"[ 483.7s] s4 5 risk step 25 CTC 0.109\n"}
+,{"stream_name":"stdout","time":495.09574296,"data":"[ 486.8s] s4 5 risk step 50 CTC 0.042\n"}
+,{"stream_name":"stdout","time":495.879198082,"data":"[ 487.6s] s4 5 sequence final training CTC 0.0163\n"}
+,{"stream_name":"stdout","time":496.692056264,"data":"[ 488.4s] s4 5 robust final training CTC 0.0633\n"}
+,{"stream_name":"stdout","time":498.005413789,"data":"[ 489.7s] s4 5 Redistributed correct 398 vs 395\n"}
+,{"stream_name":"stdout","time":499.669471219,"data":"[ 491.4s] s4 5 base step 25 CTC 0.1164\n"}
+,{"stream_name":"stdout","time":501.353202357,"data":"[ 493.1s] s4 5 base step 50 CTC 0.0463\n"}
+,{"stream_name":"stdout","time":504.50001351,"data":"[ 496.2s] s4 5 risk step 25 CTC 0.1113\n"}
+,{"stream_name":"stdout","time":507.625495249,"data":"[ 499.4s] s4 5 risk step 50 CTC 0.0397\n"}
+,{"stream_name":"stdout","time":508.391987629,"data":"[ 500.1s] s4 5 sequence final training CTC 0.0234\n"}
+,{"stream_name":"stdout","time":509.182480455,"data":"[ 500.9s] s4 5 robust final training CTC 0.068\n"}
+,{"stream_name":"stdout","time":510.483126699,"data":"[ 502.2s] s4 5 M17 correct 397 vs 395\n"}
+,{"stream_name":"stdout","time":510.662227286,"data":"[ 502.4s] Control replay differences 0 of 7495\n"}
+,{"stream_name":"stdout","time":516.313737853,"data":"study pooled | rates in % | repeats included\n"}
+,{"stream_name":"stdout","time":516.319703547,"data":"Speaker means | rates in %\n"}
+,{"stream_name":"stdout","time":516.325893612,"data":"Paired sentence results | gains in percentage points\n"}
+,{"stream_name":"stdout","time":516.343186171,"data":"Exact sentences (%) by speaker\n"}
+,{"stream_name":"stdout","time":516.345597855,"data":"[ 508.1s] M17 vs Mean logits | fixed 636, broken 549, net +87 | exact gain +1.16 pp\n"}
+,{"stream_name":"stdout","time":516.362641469,"data":"Training seconds per enrollment draw by arm\n"}
+,{"stream_name":"stdout","time":517.365369765,"data":"M17 gain vs each control | conditional 95% intervals | percentage points\n"}
+,{"stream_name":"stdout","time":517.371896337,"data":"Primary sensitivity | M17 vs Mean logits\n"}
+,{"stream_name":"stdout","time":517.377687195,"data":"Exact errors per prediction | counts\n"}
+,{"stream_name":"stdout","time":517.38602298,"data":"Errors by word position (%)\n"}
+,{"stream_name":"stdout","time":517.402614816,"data":"Speaker means | exact \u003e= 85.0% and WER \u003c 2.7%\n"}
+,{"stream_name":"stdout","time":521.564216523,"data":"Examples where exact sentence status changed\n"}
+,{"stream_name":"stdout","time":533.134806431,"data":"[ 524.9s] Download /kaggle/working/m17_study_511a162f63bde634.zip\n"}
+,{"stream_name":"stdout","time":533.135604634,"data":"[ 524.9s] Use this ZIP or its extracted folder for the benchmark\n"}
+,{"stream_name":"stderr","time":539.146530143,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":539.146571616,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":539.282249668,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":539.282271323,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":540.002729069,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":540.133916162,"data":"[NbConvertApp] Writing 822823 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":542.625483164,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":543.526781798,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":543.526811314,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.527159402,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.527365142,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.527556119,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.527772666,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.527960666,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.528171562,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":543.528416772,"data":"[NbConvertApp] Writing 909945 bytes to __results__.html\n"}
+]

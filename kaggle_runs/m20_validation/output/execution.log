@@ -1,0 +1,153 @@
+[{"stream_name":"stderr","time":6.667955918,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.668003128,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.668009925,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.668014231,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.216527768,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.216556708,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.216565089,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.21656764,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":8.22322202,"data":"[   0.0s] M20 | GRID | local inputs\n"}
+,{"stream_name":"stdout","time":19.723870729,"data":"[  11.5s] GRID /kaggle/input/datasets/jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet/data\n"}
+,{"stream_name":"stdout","time":19.757951143,"data":"[  11.5s] Torch 2.11.0+cu130 device Tesla T4\n"}
+,{"stream_name":"stdout","time":20.426162575,"data":"[  12.2s] Verified original M1 /kaggle/input/datasets/alekhya7gangopadhyay/m10-grid-weights/m1_bilstm_best.pt\n"}
+,{"stream_name":"stdout","time":21.707492387,"data":"[  13.5s] Verified M17 archive /kaggle/input/notebooks/alekhya7gangopadhyay/m17-grid-kaggle/m17_study_511a162f63bde634.zip | mixed precision True\n"}
+,{"stream_name":"stdout","time":21.834777852,"data":"[  13.6s] Verified M18 archive /kaggle/input/notebooks/alekhya7gangopadhyay/m18-grid-pilot/m18_pilot_55b15151ff51bd87.zip\n"}
+,{"stream_name":"stdout","time":22.119539904,"data":"[  13.9s] s14 500 queries\n"}
+,{"stream_name":"stdout","time":22.226196997,"data":"[  14.0s] s25 500 queries\n"}
+,{"stream_name":"stdout","time":22.345015314,"data":"[  14.1s] s4 499 queries\n"}
+,{"stream_name":"stdout","time":22.556501569,"data":"[  14.3s] /kaggle/working/m20_validation_5f1804f9b708a03b 2064 videos | 2998 predictions per method\n"}
+,{"stream_name":"stdout","time":23.190226436,"data":"[  15.0s] Verified archived predictions and 2064 cached clips\n"}
+,{"stream_name":"stdout","time":26.035292655,"data":"[  17.8s] Both decoders verified\n"}
+,{"stream_name":"stderr","time":26.427778478,"data":"/tmp/ipykernel_23/2312618311.py:39: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":26.427809358,"data":"  x=normalize(torch.from_numpy(preview_images[preview[0]][None]).to(DEVICE))\n"}
+,{"stream_name":"stderr","time":26.427814398,"data":"\n"}
+,{"stream_name":"stderr","time":26.427817921,"data":"/tmp/ipykernel_23/2312618311.py:39: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":26.427839921,"data":"  x=normalize(torch.from_numpy(preview_images[preview[0]][None]).to(DEVICE))\n"}
+,{"stream_name":"stdout","time":28.615199182,"data":"[  20.4s] Identity adapters verified on the frozen reader\n"}
+,{"stream_name":"stdout","time":28.680169645,"data":"[  20.5s] M18 trainable parameters 46720 | identity test passed\n"}
+,{"stream_name":"stdout","time":29.358543073,"data":"[  21.1s] Verified all speaker checkpoints before training\n"}
+,{"stream_name":"stderr","time":33.585313017,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":33.585372324,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":33.585377808,"data":"\n"}
+,{"stream_name":"stderr","time":33.585381258,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":33.585389062,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":34.525923102,"data":"[  26.3s] s14 1 late epoch 1 CTC 1.419 skips 0\n"}
+,{"stream_name":"stdout","time":37.900952548,"data":"[  29.7s] s14 1 late epoch 6 CTC 0.1909 skips 0\n"}
+,{"stream_name":"stdout","time":42.000748992,"data":"[  33.8s] s14 1 late epoch 12 CTC 0.1553 skips 0\n"}
+,{"stream_name":"stdout","time":43.819075748,"data":"[  35.6s] s14 1 full epoch 1 CTC 1.2604 skips 0\n"}
+,{"stream_name":"stdout","time":50.63197284,"data":"[  42.4s] s14 1 full epoch 6 CTC 0.139 skips 0\n"}
+,{"stream_name":"stdout","time":58.904735488,"data":"[  50.7s] s14 1 full epoch 12 CTC 0.1099 skips 0\n"}
+,{"stream_name":"stdout","time":60.439965445,"data":"[  52.2s] s14 1 stats epoch 1 CTC 0.9941 skips 0\n"}
+,{"stream_name":"stdout","time":67.249919145,"data":"[  59.0s] s14 1 stats epoch 6 CTC 0.1722 skips 0\n"}
+,{"stream_name":"stdout","time":75.532422814,"data":"[  67.3s] s14 1 stats epoch 12 CTC 0.1328 skips 0\n"}
+,{"stream_name":"stdout","time":121.478482902,"data":"[ 113.2s] s14 1 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":121.479228157,"data":"[ 113.2s] s14 1 correct of 500 {'M17': 386, 'M19': 384, 'Late tuning': 381, 'Full tuning': 391, 'Full BN': 388, 'Tuned ensemble': 387, 'M20': 392}\n"}
+,{"stream_name":"stderr","time":124.359743245,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":124.35977642,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":124.359782737,"data":"\n"}
+,{"stream_name":"stderr","time":124.359787964,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":124.359807158,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":124.956543598,"data":"[ 116.7s] s14 2 late epoch 1 CTC 1.2292 skips 0\n"}
+,{"stream_name":"stdout","time":128.800892579,"data":"[ 120.6s] s14 2 late epoch 6 CTC 0.3732 skips 0\n"}
+,{"stream_name":"stdout","time":133.498101939,"data":"[ 125.3s] s14 2 late epoch 12 CTC 0.2672 skips 0\n"}
+,{"stream_name":"stdout","time":135.160888565,"data":"[ 126.9s] s14 2 full epoch 1 CTC 1.0235 skips 0\n"}
+,{"stream_name":"stdout","time":142.830485609,"data":"[ 134.6s] s14 2 full epoch 6 CTC 0.3007 skips 0\n"}
+,{"stream_name":"stdout","time":151.880632653,"data":"[ 143.6s] s14 2 full epoch 12 CTC 0.1792 skips 0\n"}
+,{"stream_name":"stdout","time":153.466655302,"data":"[ 145.2s] s14 2 stats epoch 1 CTC 0.725 skips 0\n"}
+,{"stream_name":"stdout","time":160.651963502,"data":"[ 152.4s] s14 2 stats epoch 6 CTC 0.3004 skips 0\n"}
+,{"stream_name":"stdout","time":169.190045412,"data":"[ 161.0s] s14 2 stats epoch 12 CTC 0.2482 skips 0\n"}
+,{"stream_name":"stdout","time":199.11392701,"data":"[ 190.9s] s14 2 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":199.114949679,"data":"[ 190.9s] s14 2 correct of 500 {'M17': 389, 'M19': 394, 'Late tuning': 371, 'Full tuning': 381, 'Full BN': 384, 'Tuned ensemble': 387, 'M20': 383}\n"}
+,{"stream_name":"stderr","time":203.095164607,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":203.095200198,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":203.095206581,"data":"\n"}
+,{"stream_name":"stderr","time":203.095211444,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":203.09521717,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":203.68946316,"data":"[ 195.5s] s25 1 late epoch 1 CTC 0.4962 skips 0\n"}
+,{"stream_name":"stdout","time":207.413477776,"data":"[ 199.2s] s25 1 late epoch 6 CTC 0.1104 skips 0\n"}
+,{"stream_name":"stdout","time":211.920146165,"data":"[ 203.7s] s25 1 late epoch 12 CTC 0.0871 skips 0\n"}
+,{"stream_name":"stdout","time":213.554820277,"data":"[ 205.3s] s25 1 full epoch 1 CTC 0.5181 skips 0\n"}
+,{"stream_name":"stdout","time":221.039821647,"data":"[ 212.8s] s25 1 full epoch 6 CTC 0.098 skips 0\n"}
+,{"stream_name":"stdout","time":230.075236911,"data":"[ 221.8s] s25 1 full epoch 12 CTC 0.0728 skips 0\n"}
+,{"stream_name":"stdout","time":231.649359822,"data":"[ 223.4s] s25 1 stats epoch 1 CTC 0.4779 skips 0\n"}
+,{"stream_name":"stdout","time":238.854770307,"data":"[ 230.6s] s25 1 stats epoch 6 CTC 0.0909 skips 0\n"}
+,{"stream_name":"stdout","time":247.427255284,"data":"[ 239.2s] s25 1 stats epoch 12 CTC 0.0926 skips 0\n"}
+,{"stream_name":"stdout","time":293.656480927,"data":"[ 285.4s] s25 1 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":293.657511364,"data":"[ 285.4s] s25 1 correct of 500 {'M17': 419, 'M19': 418, 'Late tuning': 410, 'Full tuning': 415, 'Full BN': 420, 'Tuned ensemble': 414, 'M20': 432}\n"}
+,{"stream_name":"stderr","time":296.695591758,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":296.695662527,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":296.695670826,"data":"\n"}
+,{"stream_name":"stderr","time":296.695675768,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":296.695681079,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":297.312191204,"data":"[ 289.1s] s25 2 late epoch 1 CTC 0.7789 skips 0\n"}
+,{"stream_name":"stdout","time":301.137016964,"data":"[ 292.9s] s25 2 late epoch 6 CTC 0.2058 skips 0\n"}
+,{"stream_name":"stdout","time":305.724976054,"data":"[ 297.5s] s25 2 late epoch 12 CTC 0.0821 skips 0\n"}
+,{"stream_name":"stdout","time":307.381929622,"data":"[ 299.2s] s25 2 full epoch 1 CTC 0.7444 skips 0\n"}
+,{"stream_name":"stdout","time":314.930236255,"data":"[ 306.7s] s25 2 full epoch 6 CTC 0.1422 skips 0\n"}
+,{"stream_name":"stdout","time":323.908046665,"data":"[ 315.7s] s25 2 full epoch 12 CTC 0.062 skips 0\n"}
+,{"stream_name":"stdout","time":325.484652991,"data":"[ 317.3s] s25 2 stats epoch 1 CTC 0.6247 skips 0\n"}
+,{"stream_name":"stdout","time":332.65809637,"data":"[ 324.4s] s25 2 stats epoch 6 CTC 0.1247 skips 0\n"}
+,{"stream_name":"stdout","time":341.231482627,"data":"[ 333.0s] s25 2 stats epoch 12 CTC 0.0624 skips 0\n"}
+,{"stream_name":"stdout","time":371.67684244,"data":"[ 363.4s] s25 2 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":371.677809503,"data":"[ 363.4s] s25 2 correct of 500 {'M17': 402, 'M19': 409, 'Late tuning': 400, 'Full tuning': 406, 'Full BN': 410, 'Tuned ensemble': 410, 'M20': 404}\n"}
+,{"stream_name":"stderr","time":375.51280742,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":375.512862712,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":375.512869748,"data":"\n"}
+,{"stream_name":"stderr","time":375.512874955,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":375.512881257,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":376.089892947,"data":"[ 367.9s] s4 1 late epoch 1 CTC 1.6251 skips 0\n"}
+,{"stream_name":"stdout","time":379.834743626,"data":"[ 371.6s] s4 1 late epoch 6 CTC 0.27 skips 0\n"}
+,{"stream_name":"stdout","time":384.350035809,"data":"[ 376.1s] s4 1 late epoch 12 CTC 0.1405 skips 0\n"}
+,{"stream_name":"stdout","time":385.981410525,"data":"[ 377.8s] s4 1 full epoch 1 CTC 1.3935 skips 0\n"}
+,{"stream_name":"stdout","time":393.475254696,"data":"[ 385.3s] s4 1 full epoch 6 CTC 0.1956 skips 0\n"}
+,{"stream_name":"stdout","time":402.492060446,"data":"[ 394.3s] s4 1 full epoch 12 CTC 0.1006 skips 0\n"}
+,{"stream_name":"stdout","time":404.089119581,"data":"[ 395.9s] s4 1 stats epoch 1 CTC 1.4104 skips 0\n"}
+,{"stream_name":"stdout","time":411.353157359,"data":"[ 403.1s] s4 1 stats epoch 6 CTC 0.2531 skips 0\n"}
+,{"stream_name":"stdout","time":420.022883075,"data":"[ 411.8s] s4 1 stats epoch 12 CTC 0.134 skips 0\n"}
+,{"stream_name":"stdout","time":465.664242921,"data":"[ 457.4s] s4 1 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":465.664284168,"data":"[ 457.4s] s4 1 correct of 499 {'M17': 395, 'M19': 399, 'Late tuning': 377, 'Full tuning': 394, 'Full BN': 393, 'Tuned ensemble': 399, 'M20': 404}\n"}
+,{"stream_name":"stderr","time":468.602856013,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":468.602900005,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stderr","time":468.602911508,"data":"\n"}
+,{"stream_name":"stderr","time":468.602916122,"data":"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/rnn.py:1169: UserWarning: RNN module weights are not part of single contiguous chunk of memory. This means they need to be compacted at every call, possibly greatly increasing memory usage. To compact weights again call flatten_parameters(). (Triggered internally at /pytorch/aten/src/ATen/native/cudnn/RNN.cpp:1479.)\n"}
+,{"stream_name":"stderr","time":468.602921639,"data":"  result = _VF.lstm(\n"}
+,{"stream_name":"stdout","time":469.186991027,"data":"[ 461.0s] s4 2 late epoch 1 CTC 1.2991 skips 0\n"}
+,{"stream_name":"stdout","time":472.9702212,"data":"[ 464.7s] s4 2 late epoch 6 CTC 0.245 skips 0\n"}
+,{"stream_name":"stdout","time":477.569781425,"data":"[ 469.3s] s4 2 late epoch 12 CTC 0.1887 skips 0\n"}
+,{"stream_name":"stdout","time":479.230876818,"data":"[ 471.0s] s4 2 full epoch 1 CTC 1.1962 skips 0\n"}
+,{"stream_name":"stdout","time":486.863569863,"data":"[ 478.6s] s4 2 full epoch 6 CTC 0.1906 skips 0\n"}
+,{"stream_name":"stdout","time":495.993059527,"data":"[ 487.8s] s4 2 full epoch 12 CTC 0.1166 skips 0\n"}
+,{"stream_name":"stdout","time":497.598773936,"data":"[ 489.4s] s4 2 stats epoch 1 CTC 1.1558 skips 0\n"}
+,{"stream_name":"stdout","time":504.889606856,"data":"[ 496.7s] s4 2 stats epoch 6 CTC 0.2134 skips 0\n"}
+,{"stream_name":"stdout","time":513.552854262,"data":"[ 505.3s] s4 2 stats epoch 12 CTC 0.2194 skips 0\n"}
+,{"stream_name":"stdout","time":543.548065747,"data":"[ 535.3s] s4 2 replay discrepancies 0\n"}
+,{"stream_name":"stdout","time":543.548950718,"data":"[ 535.3s] s4 2 correct of 499 {'M17': 372, 'M19': 376, 'Late tuning': 376, 'Full tuning': 377, 'Full BN': 389, 'Tuned ensemble': 386, 'M20': 377}\n"}
+,{"stream_name":"stdout","time":554.652178928,"data":"validation pooled | rates in % | repeats included\n"}
+,{"stream_name":"stdout","time":554.660686914,"data":"Speaker means | rates in %\n"}
+,{"stream_name":"stdout","time":554.66823539,"data":"Paired sentence results | gains in percentage points\n"}
+,{"stream_name":"stdout","time":554.690429286,"data":"Exact sentences (%) by speaker\n"}
+,{"stream_name":"stdout","time":554.70300664,"data":"[ 546.5s] M20 vs M17 | fixed 89, broken 60, net +29 | exact gain +0.97 pp\n"}
+,{"stream_name":"stdout","time":558.29023638,"data":"M20 gain vs each control | conditional 95% intervals | percentage points\n"}
+,{"stream_name":"stdout","time":558.298336774,"data":"Primary sensitivity | M20 vs M17\n"}
+,{"stream_name":"stdout","time":558.305196966,"data":"Exact errors per prediction | counts\n"}
+,{"stream_name":"stdout","time":558.31791892,"data":"Errors by word position (%)\n"}
+,{"stream_name":"stdout","time":558.337547175,"data":"Speaker means | exact \u003e= 85.0% and WER \u003c 2.7%\n"}
+,{"stream_name":"stdout","time":568.617515167,"data":"Examples where exact sentence status changed\n"}
+,{"stream_name":"stdout","time":569.504265853,"data":"[ 561.3s] Download /kaggle/working/m20_validation_5f1804f9b708a03b.zip\n"}
+,{"stream_name":"stderr","time":575.184998154,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":575.185040168,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":575.321628572,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":575.321664253,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":576.039354422,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":576.15559014,"data":"[NbConvertApp] Writing 952102 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":578.663356335,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":579.686883352,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":579.686912365,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.687174679,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.687355968,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.687638721,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.687848799,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.688042758,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.688251882,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":579.688473347,"data":"[NbConvertApp] Writing 1077056 bytes to __results__.html\n"}
+]

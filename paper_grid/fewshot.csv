@@ -1,0 +1,9 @@
+shots,adapter,steps,parameters,wer,exact,fixed_wer,fixed_exact
+0,No speaker adapter,0,0,13.947,41.813,13.947,41.813
+1,Single affine adapter,25,512,12.718,45.382,13.152,44.422
+5,Single affine adapter,75,512,9.279,56.406,9.365,55.899
+10,Two affine adapters,75,1024,8.596,58.608,8.678,58.554
+20,Low-rank visual residual,50,12288,7.576,62.708,8.076,61.128
+50,Low-rank visual residual,50,12288,5.984,69.418,7.126,64.504
+60,Low-rank visual residual,75,12288,5.700,70.578,7.010,65.105
+100,Affine + visual and temporal residuals,50,21040,5.006,73.594,6.806,66.279

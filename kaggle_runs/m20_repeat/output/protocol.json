@@ -1,0 +1,34 @@
+{
+  "profile": "repeat",
+  "protocol": {
+    "version": "m20-1",
+    "train": {
+      "epochs": 12,
+      "batch": 10,
+      "micro": 5,
+      "visual_lr": 6e-05,
+      "temporal_lr": 0.00038,
+      "weight_decay": 0.01,
+      "arms": [
+        "late",
+        "full",
+        "stats"
+      ],
+      "seed": 460
+    },
+    "code": "aeed2c89ae17e120",
+    "manifest": "18e067f8f53531a9",
+    "cache": "1",
+    "seed": 42,
+    "shots": 100,
+    "design": "cover",
+    "teacher": "2aa83f749dcc4a6a",
+    "beam": 8,
+    "draws": 5,
+    "validation": "5f1804f9b708a03b",
+    "target_exact": 85.0,
+    "target_wer_strict": 2.7,
+    "primary": "M20 vs M17 on repeat benchmark"
+  },
+  "protocol_id": "c82adb94b5c9e862"
+}

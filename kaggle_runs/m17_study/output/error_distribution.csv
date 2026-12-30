@@ -1,0 +1,22 @@
+method,wrong_words,sentences
+Mean logits,0,5863
+Mean logits,1,1491
+Mean logits,2,122
+Mean logits,3,18
+Mean logits,4,1
+Mean logits,5,0
+Mean logits,6,0
+Redistributed,0,5934
+Redistributed,1,1409
+Redistributed,2,133
+Redistributed,3,19
+Redistributed,4,0
+Redistributed,5,0
+Redistributed,6,0
+M17,0,5950
+M17,1,1407
+M17,2,126
+M17,3,12
+M17,4,0
+M17,5,0
+M17,6,0

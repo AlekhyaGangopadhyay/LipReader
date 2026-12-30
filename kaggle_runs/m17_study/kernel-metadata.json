@@ -1,0 +1,26 @@
+{
+  "id": "alekhya7gangopadhyay/m17-grid-kaggle",
+  "id_no": 155741680,
+  "title": "M17 GRID Kaggle",
+  "code_file": "m17-grid-kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "kernel_sources": [
+    "alekhya7gangopadhyay/m15b-grid-study"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "machine_shape": "NvidiaTeslaT4"
+}

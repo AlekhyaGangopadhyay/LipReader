@@ -1,0 +1,18 @@
+{
+  "id": "alekhya7gangopadhyay/m16-grid-pilot",
+  "title": "M16 GRID Pilot",
+  "code_file": "M16_GRID_Kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "alekhya7gangopadhyay/m15b-grid-study"
+  ]
+}

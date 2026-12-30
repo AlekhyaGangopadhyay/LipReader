@@ -1,0 +1,50 @@
+method,wrong_words,sentences
+Beam50,0,5640
+Beam50,1,1652
+Beam50,2,171
+Beam50,3,29
+Beam50,4,3
+Beam50,5,0
+Beam50,6,0
+Risk,0,5613
+Risk,1,1677
+Risk,2,171
+Risk,3,30
+Risk,4,4
+Risk,5,0
+Risk,6,0
+Sequence,0,5783
+Sequence,1,1556
+Sequence,2,136
+Sequence,3,20
+Sequence,4,0
+Sequence,5,0
+Sequence,6,0
+Robust,0,5817
+Robust,1,1529
+Robust,2,132
+Robust,3,17
+Robust,4,0
+Robust,5,0
+Robust,6,0
+Pair,0,5641
+Pair,1,1655
+Pair,2,166
+Pair,3,30
+Pair,4,3
+Pair,5,0
+Pair,6,0
+Mean logits,0,5863
+Mean logits,1,1491
+Mean logits,2,122
+Mean logits,3,18
+Mean logits,4,1
+Mean logits,5,0
+Mean logits,6,0
+M15B,0,5853
+M15B,1,1497
+M15B,2,127
+M15B,3,17
+M15B,4,1
+M15B,5,0
+M15B,6,0

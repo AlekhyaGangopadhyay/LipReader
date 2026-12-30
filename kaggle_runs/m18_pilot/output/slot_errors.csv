@@ -1,0 +1,49 @@
+method,slot,errors,rate
+Beam50,Command,1,0.20833333333333334
+Beam50,Color,13,2.7083333333333335
+Beam50,Preposition,46,9.583333333333334
+Beam50,Letter,54,11.25
+Beam50,Digit,9,1.875
+Beam50,Ending,6,1.25
+Robust,Command,1,0.20833333333333334
+Robust,Color,10,2.083333333333333
+Robust,Preposition,45,9.375
+Robust,Letter,45,9.375
+Robust,Digit,9,1.875
+Robust,Ending,3,0.625
+M17,Command,1,0.20833333333333334
+M17,Color,11,2.2916666666666665
+M17,Preposition,40,8.333333333333332
+M17,Letter,40,8.333333333333332
+M17,Digit,7,1.4583333333333333
+M17,Ending,5,1.0416666666666665
+Attention CTC,Command,1,0.20833333333333334
+Attention CTC,Color,12,2.5
+Attention CTC,Preposition,48,10.0
+Attention CTC,Letter,49,10.208333333333334
+Attention CTC,Digit,10,2.083333333333333
+Attention CTC,Ending,3,0.625
+Attention contrast,Command,1,0.20833333333333334
+Attention contrast,Color,12,2.5
+Attention contrast,Preposition,48,10.0
+Attention contrast,Letter,48,10.0
+Attention contrast,Digit,10,2.083333333333333
+Attention contrast,Ending,3,0.625
+CTC fusion,Command,1,0.20833333333333334
+CTC fusion,Color,12,2.5
+CTC fusion,Preposition,46,9.583333333333334
+CTC fusion,Letter,37,7.708333333333334
+CTC fusion,Digit,8,1.6666666666666667
+CTC fusion,Ending,4,0.8333333333333334
+Reranked,Command,1,0.20833333333333334
+Reranked,Color,12,2.5
+Reranked,Preposition,46,9.583333333333334
+Reranked,Letter,36,7.5
+Reranked,Digit,8,1.6666666666666667
+Reranked,Ending,4,0.8333333333333334
+M18,Command,1,0.20833333333333334
+M18,Color,12,2.5
+M18,Preposition,46,9.583333333333334
+M18,Letter,36,7.5
+M18,Digit,8,1.6666666666666667
+M18,Ending,4,0.8333333333333334

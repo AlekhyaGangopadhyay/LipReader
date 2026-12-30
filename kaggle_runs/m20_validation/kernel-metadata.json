@@ -1,0 +1,20 @@
+{
+  "is_private": true,
+  "language": "python",
+  "kernel_type": "notebook",
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "competition_sources": [],
+  "id": "alekhya7gangopadhyay/m20-grid-validation",
+  "title": "M20 GRID Validation",
+  "code_file": "M20_GRID_Kaggle.ipynb",
+  "kernel_sources": [
+    "alekhya7gangopadhyay/m17-grid-kaggle",
+    "alekhya7gangopadhyay/m18-grid-pilot",
+    "alekhya7gangopadhyay/m19-grid-validation"
+  ]
+}

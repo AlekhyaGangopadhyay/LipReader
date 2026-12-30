@@ -1,0 +1,18 @@
+{
+  "is_private": true,
+  "language": "python",
+  "kernel_type": "notebook",
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "competition_sources": [],
+  "id": "alekhya7gangopadhyay/m18-grid-pilot",
+  "title": "M18 GRID Pilot",
+  "code_file": "M18_GRID_Kaggle.ipynb",
+  "kernel_sources": [
+    "alekhya7gangopadhyay/m17-grid-kaggle"
+  ]
+}

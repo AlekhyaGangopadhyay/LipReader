@@ -1,0 +1,13 @@
+control,slot,fixed,broken,net
+M17,Command,0,2,-2
+M17,Color,9,2,7
+M17,Preposition,32,28,4
+M17,Letter,55,29,26
+M17,Digit,4,6,-2
+M17,Ending,0,5,-5
+Full tuning,Command,3,4,-1
+Full tuning,Color,13,8,5
+Full tuning,Preposition,65,54,11
+Full tuning,Letter,68,48,20
+Full tuning,Digit,7,5,2
+Full tuning,Ending,7,2,5

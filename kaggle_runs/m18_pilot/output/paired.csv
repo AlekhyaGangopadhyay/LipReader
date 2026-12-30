@@ -1,0 +1,8 @@
+control,candidate,n,changed,fixed,broken,net,gain_pp,both_right,both_wrong
+Beam50,M18,480,70,40,18,22,4.583333333333329,342,80
+Robust,M18,480,29,14,9,5,1.041666666666663,368,89
+Attention CTC,M18,480,27,16,5,11,2.2916666666666585,366,93
+Attention contrast,M18,480,26,15,5,10,2.083333333333326,367,93
+CTC fusion,M18,480,1,0,0,0,0.0,382,98
+Reranked,M18,480,0,0,0,0,0.0,382,98
+M17,M18,480,30,12,12,0,0.0,370,86

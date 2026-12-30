@@ -1,0 +1,19 @@
+{
+  "is_private": true,
+  "language": "python",
+  "kernel_type": "notebook",
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "competition_sources": [],
+  "id": "alekhya7gangopadhyay/m17-grid-benchmark",
+  "title": "M17 GRID Benchmark",
+  "code_file": "M17_GRID_Kaggle.ipynb",
+  "kernel_sources": [
+    "alekhya7gangopadhyay/m15b-grid-benchmark",
+    "alekhya7gangopadhyay/m17-grid-kaggle"
+  ]
+}

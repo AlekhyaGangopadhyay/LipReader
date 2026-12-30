@@ -1,0 +1,16 @@
+{
+  "lengths": [
+    64,
+    75,
+    86
+  ],
+  "weights": [
+    0.25,
+    0.5,
+    0.25
+  ],
+  "interpolation": "linear",
+  "split": "outside pilot",
+  "enrollment": "M15B study",
+  "learned_parameters": 0
+}

@@ -1,0 +1,38 @@
+{
+  "profile": "pilot",
+  "protocol": {
+    "version": "m18-1",
+    "code": "47fd43f23ffc26d4",
+    "manifest": "18e067f8f53531a9",
+    "cache": "1",
+    "seed": 42,
+    "shots": 100,
+    "design": "cover",
+    "init": "robust",
+    "teacher": "M17 f4959fee4ef7a97f",
+    "beam": 8,
+    "draws": 2,
+    "warm": 6,
+    "branch": 4,
+    "batch": 10,
+    "micro": 4,
+    "params": {
+      "rank": 2,
+      "attention": 16,
+      "lr": 0.0015,
+      "branch_lr": 0.0006,
+      "confusion": 0.18,
+      "margin": 0.35,
+      "mix": 0.5,
+      "dropout": 0.12,
+      "shift": 2,
+      "mask": 3,
+      "decay": 0.01,
+      "amp": true
+    },
+    "target_exact": 85.0,
+    "target_wer_strict": 2.7,
+    "primary": "M18 vs M17"
+  },
+  "protocol_id": "a3cde6c09d94c313"
+}

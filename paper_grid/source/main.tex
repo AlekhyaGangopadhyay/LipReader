@@ -1,0 +1,424 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{amsmath,amsfonts,amssymb,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lip2Speech: Few-Shot Speaker Adaptation and Model Fusion for Lipreading on GRID},pdfauthor={Alekhya Gangopadhay, Ipsita Das, Mousumi Laha, Indrajit De, Piyali Datta}}
+\newcommand{\person}[3]{\begin{minipage}[t]{0.33\textwidth}\centering
+\normalsize #1\par\footnotesize \makebox[\linewidth][c]{#2}\\School of UEMK, Kolkata, India.\\#3\end{minipage}}
+\newcommand{\dept}{Dept. of CSE(AIML) IEM Kolkata.}
+\newcommand{\csbs}{Dept. of CSE(AIML), CSBS IEM Kolkata.}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+
+\newcounter{procedure}
+\newcounter{instruction}
+\newenvironment{procedure}[2]{%
+\par\addvspace{3pt}\noindent\begin{minipage}{\columnwidth}
+\refstepcounter{procedure}\label{#1}\setcounter{instruction}{0}
+\hrule height .65pt\vspace{1.5pt}\noindent\textbf{\footnotesize Algorithm \theprocedure\quad #2}\par
+\vspace{1.5pt}\hrule height .3pt\vspace{1.5pt}\scriptsize\setlength{\parindent}{0pt}
+}{\par\vspace{1.5pt}\hrule height .55pt\end{minipage}\par\addvspace{3pt}}
+\newcommand{\inst}[2][0]{\stepcounter{instruction}\par\noindent\hangindent=\dimexpr1.5em+#1em\relax\hangafter=1\makebox[1.1em][r]{\tiny\theinstruction}\hspace{.35em}\hspace{#1em}#2\par}
+\newcommand{\I}{\mathbf{1}}
+\newcommand{\ctc}{\mathrm{CTC}}
+\newcommand{\blank}{\bot}
+
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{2pt}
+\renewcommand{\arraystretch}{0.90}
+
+\begin{document}
+\title{\vspace{-0.8em}Lip2Speech: Few-Shot Speaker Adaptation and Model Fusion for Lipreading on GRID\vspace{-0.3em}}
+\author{\person{Alekhya Gangopadhay}{\dept}{iamalekhya7@gmail.com}%
+\person{Ipsita Das}{\dept}{ipsitadas2401@gmail.com}%
+\person{Mousumi Laha}{\csbs}{mousumi.laha@iem.edu.in}\\[4pt]
+\person{Indrajit De}{\csbs}{indrajit.de@iem.edu.in}\hspace{0.12\textwidth}%
+\person{Piyali Datta}{\csbs}{piyali.datta@iem.edu.in}\vspace{-0.6em}}
+\maketitle
+\begin{abstract}
+Rather than pursuing state-of-the-art word error rate (WER) via a larger backbone, we present a controlled methodological study of enrollment selection, hybrid adaptation, and model fusion for complete GRID command recognition. Five labeled clips per speaker raised validation exact accuracy from 41.81\% to 56.41\%. At 100 clips (5\,min), minimum-cost flow maximized preposition--letter coverage under fixed word margins, raising repeated four-speaker benchmark exact accuracy from 70.69\% to 71.50\%. Combining four fixed-encoder models (including a grammar-conditioned sentence-risk loss) with three visually tuned ResNet-18 models via group-balanced pre-decode fusion reached 72.43\% exact accuracy (WER 5.64\% to 5.44\%). Across 9,975 paired predictions, fusion recovered 333 commands (18 missed by both groups individually) and lost 240.
+\end{abstract}
+\begin{IEEEkeywords}
+Visual speech recognition, GRID, few-shot speaker adaptation, enrollment selection, model fusion.
+\end{IEEEkeywords}
+
+\section{Introduction}
+In the GRID command \emph{lay blue at q four soon}, substituting \emph{o} for \emph{q} changes the command despite five correct words. We therefore evaluate both word error rate (WER) and exact six-word sentence accuracy. Personalization costs recording time (5 clips $\approx$ 15\,s; 100 clips $\approx$ 5\,min), yet a fixed budget can expose very different word contexts---e.g., all four \emph{q} clips following \emph{at} versus spanning four prepositions. Using voiced, studio-recorded GRID videos with audio excluded, we separate three choices with equal speaker weighting: enrollment budget, word-pair coverage at 100 clips, and fusion on identical clips.
+
+\subsection{Research Gap and Proposed Contributions}
+Prior adaptive lipreading modifies network parameters~\cite{kandala,pad,luo,he,kim} while leaving four gaps: (i)~enrollment clip \emph{selection} at fixed budgets, (ii)~pairing frozen-encoder adapters with visually fine-tuned networks on identical clips, (iii)~optimizing posterior mass over the closed grammar beyond standard word-level CTC, and (iv)~evaluating 0--100-clip budgets by exact sentence recovery and paired gains/losses. Our publication argument centers on methodological innovation and controlled evidence rather than SOTA WER, contributing:
+\begin{enumerate}\setlength{\itemsep}{0.5pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}
+\item \textbf{Coverage-optimized enrollment (min-cost flow):} Algorithm~\ref{alg:cover} maximizes distinct preposition--letter pairs in 100 clips under fixed word margins and low clip reuse, benchmarked against original and redistribution controls.
+\item \textbf{Hybrid speaker-adaptive architecture:} Pairs four fixed-encoder models (21,040-param tri-branch residual adapters and sequence updates) with three visually tuned ResNet-18 variants (last stage, full fixed-BN, full updated-BN) on identical clips (Algorithm~\ref{alg:fit}).
+\item \textbf{Grammar-conditioned sentence-risk objective:} Adds $\lambda[1-q(y\mid X)]$ over all 64,000 legal GRID commands to regularized CTC via forward recursion with zero inference overhead.
+\item \textbf{Group-balanced seven-model fusion:} Averages fixed and tuned group logits (50/50) prior to grammar-constrained prefix beam search (Algorithm~\ref{alg:beam}), audited via paired recoveries, losses, and joint recoveries.
+\item \textbf{Controlled eight-budget few-shot study:} Evaluates $k\in\{0,1,5,10,20,50,60,100\}$ clips/speaker with budget-matched adapter selection on disjoint tuning sets and conditional paired bootstrap intervals.
+\end{enumerate}
+
+\section{Related Work and Literature Survey, 2016--2026}
+\textbf{Foundational GRID recognition.} LipNet~\cite{assael} established sentence-level GRID CTC lipreading (4.8\% seen / 11.4\% unseen WER with LM; 5.6\% / 13.6\% without). Note that 95.2\% \emph{word} accuracy is not exact match: one error per sentence gives 83.3\% word accuracy and 0\% exact. LCANet~\cite{xu} (2.9\% seen WER) and word-CTC CNN--BLSTM~\cite{margam} (1.30\% seen, 8.60\% unseen) precede stronger unseen-speaker models: multi-branch CNNs~\cite{jeon}, CtoML meta-learning~\cite{li} (5.42\% on S1/S2/S20/S22), and self-supervised LipSound2~\cite{qu}. Table~\ref{tab:prior} separates protocols; differing backbones, pretraining, cropping, splits, and decoders make cross-study WERs descriptive only.
+
+\textbf{Speaker adaptation.} Personalization progressed from visual i-vectors/GMMs~\cite{kandala} to user-dependent padding (UDP)~\cite{pad}, separable hidden units (SHUC)~\cite{luo}, LoRA+TAWL spatio-temporal adaptation ($\approx$35k params vs.\ 12.17M full fine-tuning)~\cite{he}, and prompt tuning~\cite{kim}. Table~\ref{tab:adapt_survey} lists published 0--5\,min WER trajectories on S1, S2, S20, and S22.
+
+\textbf{Modern representations and gap.} TCNs~\cite{tcn}, subword attention~\cite{subword}, and audio--visual pretraining (LiRA~\cite{lira}, AV-HuBERT~\cite{avhubert}, BRAVEn~\cite{braven}, Auto-AVSR~\cite{auto}) boost open-vocabulary VSR, alongside target-speaker distillation~\cite{target}, LLM-assisted VALLR~\cite{vallr}, speaker-invariant features~\cite{sif}, viseme dual-stream networks~\cite{yuan}, and cross-view adaptation~\cite{park}. Our closed-vocabulary GRID setting isolates enrollment coverage, hybrid adaptation, sentence-risk loss, and fusion without pretraining confounds (Table~\ref{tab:gap}).
+
+\begin{table}[t]
+\caption{GRID WER (\%) by protocol (S1, S2, S20, S22 for ours; 100 clips $\approx$ 5\,min). Cross-study differences are descriptive.}
+\label{tab:prior}\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lr@{\hspace{6pt}}lr@{}}
+\toprule
+Seen / Zero-shot & WER & 5-min Adapted & WER\\\midrule
+\emph{Overlapping splits} & & Visual i-vector~\cite{kandala} & 8.30\\
+LipNet no LM / LM~\cite{assael} & 5.60 / 4.80 & UDP~\cite{pad} & 5.67\\
+LCANet~\cite{xu} & 2.90 & SHUC~\cite{luo} & 3.59\\
+Word CTC~\cite{margam} & 1.30 & LoRA+TAWL~\cite{he} & 2.73\\
+Multi-CNN E~\cite{jeon} & 1.011 & Full FT~\cite{he} & 2.51\\
+LipSound2+LM~\cite{qu} & 1.50 & Prompt tuning~\cite{kim} & 3.80\\
+\emph{Unseen (zero-shot)} & & \textbf{Ours (7-model)} & \textbf{5.440}\\
+\cmidrule{3-4}
+LipNet no LM / LM~\cite{assael} & 13.60 / 11.40 & \multicolumn{2}{l}{\emph{Unseen (cont.)}}\\
+Word CTC~\cite{margam} & 8.60 & Multi-CNN E~\cite{jeon} & 5.059\\
+LipSound2+LM~\cite{qu} & 6.40 & CtoML~\cite{li} & 5.42\\
+\multicolumn{2}{@{}l}{Our base BiLSTM (beam)} & \multicolumn{2}{r@{}}{16.396}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\caption{Published adaptation WER (\%) on S1, S2, S20, S22 (protocols differ).}
+\label{tab:adapt_survey}\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Study / Method & 0\,min & 1\,min & 3\,min & 5\,min\\\midrule
+Kandala \emph{et al.}~\cite{kandala} (i-vector) & 8.60 & -- & -- & 8.30\\
+Kim \emph{et al.}~\cite{pad} (UDP) & 11.12 & 6.80 & 6.05 & 5.67\\
+Luo \emph{et al.}~\cite{luo} (SHUC) & 9.59 & 5.61 & 4.60 & 3.59\\
+He \emph{et al.}~\cite{he} (LoRA+TAWL) & 9.73 & 4.90 & 3.31 & 2.73\\
+He \emph{et al.}~\cite{he} (full FT) & 9.73 & 4.95 & 3.40 & 2.51\\
+Kim \emph{et al.}~\cite{kim} (prompts) & 12.04 & 5.53 & 4.31 & 3.80\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table*}[t]
+\caption{Research gap comparison across representative studies (2016--2026). \checkmark = studied/reported; P = partial; -- = not investigated. $^{\mathrm{a}}$Pseudo-label selection only (no fixed-budget pair-coverage optimization). $^{\mathrm{b}}$Unadapted multi-CNN ensemble (no frozen+tuned hybrid). $^{\mathrm{c}}$Limited enrollment without 8-budget shot selection.}
+\label{tab:gap}\centering\scriptsize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Study & Protocol & Coverage Sel.$^{\mathrm{a}}$ & Hybrid Frozen+Tuned & Grammar Risk & Group Fusion & Multi-Budget & Exact \& Paired\\\midrule
+Assael \emph{et al.} (2016)~\cite{assael} & GRID seen/unseen & -- & -- & -- & -- & -- & --\\
+Margam \emph{et al.} (2019)~\cite{margam} & GRID seen/unseen & -- & -- & -- & -- & -- & --\\
+Kandala \emph{et al.} (2019)~\cite{kandala} & GRID 5\,min adapt. & -- & -- & -- & -- & -- & --\\
+Jeon \emph{et al.} (2022)~\cite{jeon} & GRID seen/unseen & -- & -- & -- & P$^{\mathrm{b}}$ & -- & --\\
+Kim \emph{et al.} (2022)~\cite{pad} & LRW-ID/GRID adapt. & P$^{\mathrm{a}}$ & -- & -- & -- & \checkmark (1/3/5\,m) & --\\
+Li \emph{et al.} (2023)~\cite{li} & GRID meta unseen & -- & -- & -- & -- & -- & --\\
+Luo \emph{et al.} (2023)~\cite{luo} & GRID adapt. & -- & -- & -- & -- & \checkmark (1/3/5\,m) & --\\
+Qu \emph{et al.} (2024)~\cite{qu} & GRID AV pretrain & -- & -- & -- & -- & -- & --\\
+He \emph{et al.} (2024)~\cite{he} & GRID adapt. & -- & -- & -- & -- & \checkmark (1/3/5\,m) & --\\
+Kim \emph{et al.} (2025)~\cite{kim} & GRID prompt adapt. & -- & -- & -- & -- & \checkmark (1/3/5\,m) & --\\
+Zhang \emph{et al.} (2025)~\cite{target} & Target-speaker AV & -- & -- & -- & -- & P$^{\mathrm{c}}$ & --\\\midrule
+\textbf{Ours (Lip2Speech)} & \textbf{GRID adapt.+fusion} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark} & \textbf{\checkmark (8 budgets)} & \textbf{\checkmark}\\\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Model and Enrollment Design}
+\subsection{Input, Grammar, and Backbone}
+We use the \href{https://zenodo.org/records/3625687}{GRID corpus} via the \href{https://www.kaggle.com/datasets/jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet}{Kaggle LipNet dataset}: 75 grayscale mouth crops at 25\,fps (Fig.~\ref{fig:crops}), normalized by $X=(u/255-0.45)/0.225\in\mathbb{R}^{75\times48\times96}$. Each command follows six disjoint slots (command, color, preposition, letter excl.\ \emph{w}, digit, ending):
+\begin{equation}
+ \mathcal G=\prod_{j=1}^6\mathcal V_j,\quad |\mathcal G|=4^3\cdot25\cdot10\cdot4=64{,}000,
+\end{equation}
+yielding 51 words plus CTC blank $\blank$ (52 outputs). Fig.~\ref{fig:arch} depicts the shared encoder: a 64-channel $3{\times}7{\times}7$ 3-D stem (stride $(1,2,2)$, 2-frame left pad), ResNet-18 with spatial average pooling ($f_t\in\mathbb R^{512}$), projection $g$ (LN, GELU, dropout), and a 2-layer BiLSTM (128 units/direction):
+\begin{align}
+ z_t &= g(W_pf_t+b_p)\in\mathbb R^{256},\quad H = \mathrm{BiLSTM}(z_{1:75}),\\
+ l_t &= W_o\mathrm{LN}(H_t)+b_o,\quad p_t=\mathrm{softmax}(l_t).
+\end{align}
+With CTC collapse operator $\mathcal B$, base training uses word-aligned frame targets $a_t$:
+\begin{equation}
+ P(y\mid X)=\!\!\sum_{\pi:\mathcal B(\pi)=y}\prod_{t=1}^{75}p_t(\pi_t),\;
+ \mathcal L_{\ctc}=-\tfrac{1}{6}\log P(y\mid X),
+\end{equation}
+\begin{equation}
+ \mathcal L_{\mathrm{base}}=\mathcal L_{\ctc}-\frac{0.4}{75}\sum_{t=1}^{75}\log p_t(a_t).
+\end{equation}
+Epoch 11 was selected by validation WER; adaptation uses transcripts only.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.84\textwidth]{architecture.pdf}
+\caption{Lip2Speech architecture. (A) Base clip encoding into 75 frame score vectors. (B) Seven copies adapt to identical labeled clips; each group averages logits. (C) Equal-weight group fusion precedes constrained beam decoding (real prediction for S2, draw 4).}
+\label{fig:arch}
+\end{figure*}
+
+\begin{figure*}[t]
+\begin{minipage}[c]{0.47\textwidth}\centering
+\includegraphics[width=\textwidth]{crops.png}
+\caption{Mouth crops (every 10th frame) for S1, S2, S20, S22. Only grayscale pixels enter the visual encoder.}
+\label{fig:crops}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}\centering
+\includegraphics[width=.88\textwidth]{schedule.pdf}\\[2pt]
+\includegraphics[width=.88\textwidth]{coverage.pdf}
+\caption{Enrollment schedules for S1, draw 1 (100 clips; identical row/column totals). Gray = absent, sage = one, slate = multiple.}
+\label{fig:coverage}
+\end{minipage}
+\end{figure*}
+
+\subsection{Selecting 100 Enrollment Clips}
+From each speaker's five original balanced enrollment pools $U_s$ (queries excluded), let $x_i\in\{0,1\}$ select clip $i$, $n_{p\ell}=\sum_{i\in U_{p\ell}}x_i$, and $C(x)=\sum_{p,\ell}\I[n_{p\ell}>0]$. Every draw obeys
+\begin{equation}
+ \sum_{\ell} n_{p\ell}=25,\qquad\sum_p n_{p\ell}=4.
+ \label{eq:balance}
+\end{equation}
+Ranking candidates of each pair by prior use count $u_j$ (ties shuffled), unit-capacity arcs use cost
+\begin{equation}
+ c_j=10^6\,\I[j>1]+100u_j+\epsilon_j,\quad \epsilon_j\in\{0,\ldots,19\}.\label{eq:cost}
+\end{equation}
+The redistribution control keeps total clip appearances fixed across five draws via $\lfloor r_{p\ell}/d\rfloor\le n_{p\ell}\le\lceil r_{p\ell}/d\rceil$ (Fig.~\ref{fig:coverage}).
+
+\begin{procedure}{alg:cover}{Pair-coverage enrollment}
+\textbf{Input:} Pool $U_s$ with pair labels. \textbf{Output:} Five 100-clip sets $E_1,\ldots,E_5$.
+\inst{Initialize all clip-use counts to zero.}
+\inst{\textbf{for} $d=1,\ldots,5$ \textbf{do}}
+\inst[1]{Build 4 supply nodes (cap.\ 25) and 25 demand nodes (cap.\ 4); add up to 4 arcs/pair sorted by $u_j$ with cost (\ref{eq:cost}).}
+\inst[1]{Solve min-cost flow for 100 units; take first $n_{p\ell}$ clips/pair into $E_d$.}
+\inst[1]{Verify uniqueness and (\ref{eq:balance}); increment usage counts.}
+\inst{\textbf{return} $E_1,\ldots,E_5$.}
+\end{procedure}
+
+\section{Speaker Adaptation and Decoding}
+\subsection{Residual Adapters, Sentence Risk, and Visual Tuning}
+Two frozen-encoder models add a rank-16 visual residual ($A\in\mathbb R^{16\times512},B\in\mathbb R^{256\times16}$), affine modulation ($\gamma,\beta$), and a depthwise temporal residual $R$ (reduction to 16 ch., kernel width 3, GELU, expansion) totaling $12{,}288+512+8{,}240=21{,}040$ parameters:
+\begin{align}
+ z'_t &=\gamma\odot g(W_pf_t+b_p+0.25BAf_t)+\beta,\\
+ \widetilde H^{(1)}&=H^{(1)}+0.25R(\mathrm{LN}(H^{(1)})),
+\end{align}
+where $H^{(1)}=\mathrm{BiLSTM}^{(1)}(z'_{1:75})$. One adapter uses regularized CTC ($\lambda=0$); the second adds closed-grammar sentence risk ($\lambda=0.25$):
+\begin{align}
+ q(y\mid X)&=\frac{P(y\mid X)}{\sum_{z\in\mathcal G}P(z\mid X)},\\
+ \mathcal L_\lambda&=\mathcal L_{\ctc}+10^{-3}\Omega+\lambda\bigl[1-q(y\mid X)\bigr],\label{eq:risk}
+\end{align}
+summing legal CTC paths via forward recursion, with $\Omega$ penalizing mean-square deviations of $\gamma-1,\beta$, and residual output weights.
+
+Two additional frozen-encoder models update projection, BiLSTM, and classifier (one masking 12\% channels and replacing 4-frame spans by their mean), averaging steps 51--100. Three visual models tune either the last ResNet-18 stage or the full network (fixed or updated BN stats) for 12 AdamW~\cite{adamw} epochs ($K=120$ updates), cosine schedule $\eta_k=\eta_0[0.1+0.45(1+\cos(\pi k/K))]$, clip-consistent flips ($p=0.5$), $\le$3\,px shifts, 4-frame mean masking ($p=0.6$), averaging epochs 7--12 ($\bar\theta=\frac16\sum_{e=7}^{12}\theta_e$; Table~\ref{tab:settings}).
+
+\begin{table}[t]
+\caption{Training settings for the 100-shot fusion experiment.}
+\label{tab:settings}\centering\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Component & Setting\\\midrule
+Base optimizer / reg. & AdamW, batch 8, lr $3{\times}10^{-4}$; dropout 0.35, wd 0.001\\
+Residual adapters & Adam, lr 0.01, penalty 0.001, 50 steps\\
+BiLSTM updates & Batch 25, lr $6.5{\times}10^{-4}$, 100 steps (avg.\ 51--100)\\
+Visual fine-tuning & AdamW, 12 ep., wd 0.01; lr $6{\times}10^{-5}$ / $3.8{\times}10^{-4}$\\
+Effective batch / shots & 10 clips (2$\times$5); 100 labeled clips/speaker\\
+Decoder & GRID prefix beam, width 8\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{procedure}{alg:fit}{Matched speaker adaptation}
+\textbf{Input:} Base $\theta_0$, enrollment $E_d$, queries $Q_s$. \textbf{Output:} 4 fixed + 3 tuned models.
+\inst{Verify $E_d\cap Q_s=\emptyset$, $|E_d|=100$; extract frozen features once.}
+\inst{\textbf{for} $\lambda\in\{0,0.25\}$ \textbf{do} init identity adapter; 50 Adam steps via (\ref{eq:risk}).}
+\inst{\textbf{for} view $\in\{$original, masked$\}$ \textbf{do} reset sequence; 100 CTC steps (avg.\ 51--100).}
+\inst{\textbf{for} setting $\in\{$last stage, full fixed BN, full updated BN$\}$ \textbf{do} reset to $\theta_0$; 12 epochs on $E_d$ (avg.\ 7--12).}
+\inst{\textbf{return} seven models without query updates.}
+\end{procedure}
+
+\subsection{Group Fusion and Grammar-Constrained Prefix Search}
+Frame logits $a_{it}$ (fixed) and $b_{jt}$ (tuned) combine via equal group weights, yielding a normalized geometric pool before decoding:
+\begin{equation}
+ L_t=\frac18\sum_{i=1}^4a_{it}+\frac16\sum_{j=1}^3 b_{jt},\quad
+ p_t(v)=\frac{\prod_m p_{mt}(v)^{w_m}}{\sum_u\prod_m p_{mt}(u)^{w_m}}.\label{eq:fusion}
+\end{equation}
+For prefix $s$, let $b(s),e(s)$ track CTC masses ending in blank/word and $m(s)=b(s)+e(s)$. Disjoint slot vocabularies prevent adjacent repeats.
+
+\begin{procedure}{alg:beam}{GRID beam decoding (width 8)}
+\textbf{Input:} Frame probs $p_{1:75}$. \textbf{Output:} Legal 6-word transcript.
+\inst{Set $b(\epsilon)=1$, $e(\epsilon)=0$. \textbf{for} $t=1,\ldots,75$ \textbf{do} zero $b',e'$.}
+\inst[1]{\textbf{for} live prefix $s$ ($|s|=j$) \textbf{do} add $m(s)p_t(\blank)\!\to\! b'(s)$; if $j>0$, add $e(s)p_t(s_j)\!\to\! e'(s)$; if $j<6$, $\forall v\in\mathcal V_{j+1}$ add $m(s)p_t(v)\!\to\! e'(sv)$.}
+\inst[1]{Prune if $|s|+75-t<6$; keep top 8 by $b'+e'$; normalize by max.}
+\inst{\textbf{return} surviving prefix with highest total mass.}
+\end{procedure}
+
+\section{Experimental Protocol}
+Source training uses 26 speakers. Validation uses S14, S25, S4 (1,499 queries); the repeated benchmark uses S1, S2, S20, S22 (496, 499, 500, 500 = 1,995 distinct queries). Both groups are disjoint from training, and enrollment is disjoint from queries. Few-shot tests use 5 draws/budget; the validation screen uses 2 matched draws; the final benchmark uses 5 draws.
+
+At each budget $k\in\{1,5,10,20,50,60,100\}$, five adapters are fit for $h\in\{10,25,50,75\}$ steps. Disjoint tuning sets $U_s^{\rm tune}$ (100 clips/validation speaker) choose $(a_k,h_k)=\arg\min_{a,h}\frac{1}{15}\sum_{s,d}\mathrm{WER}_{U_s^{\rm tune}}(a,h,k,d)$, breaking ties by exact accuracy, parameters, and steps. Metrics weight speakers and draws equally ($\bar M=\frac{1}{SD}\sum_{s,d}M_{sd}$):
+\begin{align}
+ \mathrm{WER}&=\frac{100}{6N}\sum_i D_w(y_i,\hat y_i),\quad
+ \mathrm{Exact}=\frac{100}{N}\sum_i\I[y_i=\hat y_i],\\
+ \mathrm{CER}&=100\frac{\sum_i D_c(y_i,\hat y_i)}{\sum_i|y_i|_c},
+\end{align}
+with spaces counted in CER. Algorithm~\ref{alg:bootstrap} yields conditional 95\% CIs.
+
+\begin{procedure}{alg:bootstrap}{Paired clip bootstrap}
+\textbf{Input:} Aligned predictions. \textbf{Output:} Conditional 95\% CIs.
+\inst{Compute per-query exact gain and WER reduction; average over 5 draws ($\times100$).}
+\inst{\textbf{for} $b=1,\ldots,3000$ \textbf{do} resample $N_s$ query indices/speaker with replacement, keeping pairs together; average within then across speakers.}
+\inst{\textbf{return} 2.5th and 97.5th percentiles.}
+\end{procedure}
+
+\begin{figure*}[t]
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\textwidth]{fewshot.pdf}
+\caption{Few-shot validation (1,499 queries; 8 budgets). Colors = speaker means; gray = per speaker.}
+\label{fig:shots}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.33\textwidth}\centering
+\includegraphics[width=\textwidth]{loss.pdf}
+\caption{Enrollment CTC loss (20 fits, IQR shaded). +BN updates batch-norm stats.}
+\label{fig:loss}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\textwidth]{draws.pdf}
+\caption{Benchmark exact gain after fusion vs.\ fixed group (circles = draws, diamonds = means).}
+\label{fig:draws}
+\end{minipage}
+\end{figure*}
+
+\section{Results}
+\textbf{Few-shot recognition (Fig.~\ref{fig:shots}).} Five clips raised validation exact accuracy from 41.813\% to 56.406\% (WER 13.947\% to 9.279\%). At 100 clips, the selected residual adapter reached 73.594\% exact / 5.006\% WER versus 66.279\% / 6.806\% for the fixed affine adapter.
+
+\textbf{Enrollment design (Table~\ref{tab:enroll}).} Coverage rose from 69.00 to 97.25 pairs, gaining +0.803\,pp exact over Original (95\% CI $[0.041, 1.558]$). Against redistribution, the gain was +0.473\,pp ($[-0.268, 1.195]$), leaving clip reuse uncertain.
+
+\textbf{Validation screen (Table~\ref{tab:val}).} Across 15 configurations (2 matched draws; binary \emph{at}/\emph{in} specialists trained on 3,900 source clips $\pm$ 50 enrollment examples; 9-frame attention), seven-model fusion led at 79.786\% exact / 3.691\% WER (simultaneous 95\% CI for +0.968\,pp over fixed: $[-0.278, 2.213]$).
+
+\textbf{Repeated benchmark (Table~\ref{tab:benchmark}).} All 9,975 fixed-group predictions matched archived outputs. Visual tuning averaged 47.7\,s per speaker--draw on a Kaggle T4; lowest training loss did not yield highest exact accuracy (Fig.~\ref{fig:loss}). Fusion gained +0.932\,pp exact ($[0.389, 1.443]$) and $-0.204$\,pp WER ($[0.094, 0.309]$) over the fixed group, and +0.985\,pp / $-0.219$\,pp over the tuned group.
+
+\textbf{Speaker and word effects.} Mean accuracy improved for all four speakers (17/20 draws improved, 2 tied, 1 declined; Fig.~\ref{fig:draws}). Letters accounted for 90 of 122 net corrections (Fig.~\ref{fig:trans}). Of 2,750 failed sentences, 2,317 (84.25\%) missed one word; letters and prepositions caused 2,784 of 3,255 word errors, including 1,210 \emph{at}/\emph{in} swaps.
+
+\begin{table}[t]
+\caption{Enrollment comparison (4-model ensemble; 4 speakers, 5 draws).}
+\label{tab:enroll}\centering\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Schedule & Pairs & WER (\%) & CER (\%) & Exact (\%)\\\midrule
+Original & 69.00 & 5.776 & 2.728 & 70.692\\
+Redistributed & 81.55 & 5.779 & 2.753 & 71.023\\
+Coverage & \textbf{97.25} & \textbf{5.644} & \textbf{2.673} & \textbf{71.495}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\caption{Validation screen (1,499 queries, 2 draws; 3-D stem + ResNet-18 + BiLSTM).}
+\label{tab:val}\centering\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Architecture or component & WER (\%) & Exact (\%)\\\midrule
+Fixed-encoder ensemble & 3.847 & 78.818\\
+Local attention + visual residuals & 3.925 & 78.418\\
+Local attention (letters only) & 3.825 & 78.985\\
+Source-trained 3-D CNN specialist & 3.747 & 79.318\\
+Adapted 3-D CNN / BiGRU specialist & 3.775 / 3.792 & 79.218 / 79.085\\
+CNN + BiGRU specialists & 3.769 & 79.185\\
+Additional masked BiLSTMs ($\pm$ specialists) & 3.875 / 3.764 & 78.785 / 79.251\\
+Letter attention + adapted CNN & 3.753 & 79.385\\\midrule
+Last residual stage + BiLSTM & 4.242 & 77.217\\
+Full network (fixed / updated BN) & 3.925 / 3.741 & 78.852 / 79.519\\
+Three visually tuned networks & 3.786 & 79.486\\
+\textbf{Fusion of both groups} & \textbf{3.691} & \textbf{79.786}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[t]
+\caption{Four-speaker benchmark (1,995 videos; lower block = 5 coverage draws).}
+\label{tab:benchmark}\centering\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Adapted architecture & WER (\%) & CER (\%) & Exact (\%)\\\midrule
+\emph{Original}: Base (0-shot) & 16.396 & 9.021 & 35.689\\
+Affine (100-shot) & 10.002 & 5.127 & 55.767\\
+Residual (100-shot) & 6.919 & 3.210 & 65.900\\\midrule
+Fixed-encoder ensemble & 5.644 & 2.673 & 71.495\\
+Last stage + BiLSTM & 6.258 & 3.040 & 68.792\\
+Full (fixed / updated BN) & 5.748 / 5.708 & 2.795 / 2.768 & 71.031 / 71.259\\
+Visually tuned ensemble & 5.659 & 2.746 & 71.442\\
+\textbf{Fusion of both groups} & \textbf{5.440} & \textbf{2.617} & \textbf{72.427}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure*}[t]
+\begin{minipage}[b]{0.33\textwidth}\centering
+\includegraphics[width=\textwidth]{transitions.pdf}
+\caption{Word changes from fusion (9,975 pairs; letters: +90 net).}
+\label{fig:trans}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\textwidth]{outcomes.pdf}
+\caption{Paired sentence outcomes (333 recovered, 240 lost; +93 net).}
+\label{fig:outcomes}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\textwidth]{example.pdf}
+\caption{S2, draw 4 (\emph{lbaq4s.mpg}): pooling recovers both words.}
+\label{fig:example}
+\end{minipage}
+\end{figure*}
+
+\section{Discussion}
+\subsection{When Does Fusion Help and Protocol Fairness}
+With recoveries $F_s$ and losses $L_s$, $\Delta_{\rm exact}=\frac{100}{S}\sum_s\frac{F_s-L_s}{DN_s}$. Fusion recovered 333 commands and lost 240 (Fig.~\ref{fig:outcomes}, Table~\ref{tab:agreement}): 315 recoveries came from the tuned group alone, while 18 recovered commands missed by \emph{both} groups independently (e.g., S2 in Fig.~\ref{fig:example}). Of 240 losses, 238 favored the fixed group and 2 broke jointly correct predictions.
+
+Compared with the earlier residual adapter (6.919\% WER), the final 5.440\% reflects both coverage and fusion. At 5\,min, our WER is 0.23\,pp below UDP~\cite{pad} (mainly S1; Fig.~\ref{fig:external}), but trails SHUC~\cite{luo} (3.59\%), prompts~\cite{kim} (3.80\%), and LoRA+TAWL/full FT~\cite{he} (2.73\%/2.51\%). Because prior works vary in backbones, pretraining, cropping, alignment, enrollment sampling, and decoding---and omit exact match and paired audits---these WERs are non-comparable descriptively.
+
+\begin{table}[t]
+\caption{Exact sentence outcomes (9,975 matched predictions).}
+\label{tab:agreement}\centering\scriptsize
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{\hspace{10pt}}lrrr@{}}
+\toprule
+Correct & Pairs & Ok & Err & Correct & Pairs & Ok & Err\\\midrule
+Both & 6,504 & 6,502 & 2 & Tuned only & 623 & 315 & 308\\
+Fixed only & 628 & 390 & 238 & Neither & 2,220 & 18 & 2,202\\\midrule
+\multicolumn{4}{@{}l}{\textbf{Total: 9,975 pairs}} & \multicolumn{4}{r@{}}{\textbf{7,225 ok / 2,750 err}}\\\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering\includegraphics[width=.88\columnwidth]{external.pdf}
+\caption{Published 5-min WERs on S1/S2/S20/S22 vs.\ ours (different protocols).}
+\label{fig:external}
+\end{figure}
+
+\subsection{Novelties and Limitations}
+\textbf{Key novelties:} (1)~21,040-param tri-branch residual adapter (rank-16 visual, affine $\gamma,\beta$, depthwise temporal); (2)~closed-grammar sentence-risk loss $\lambda[1-q(y\mid X)]$ over 64,000 legal commands; (3)~hybrid 7-model dual-group ensemble (4 frozen + 3 tuned); (4)~pre-decode geometric logit pooling (18 joint recoveries); and (5)~min-cost flow pair-coverage scheduling with controlled eight-budget selection.
+
+\textbf{Architectural limitations:} (1)~\emph{Offline/non-causal:} bidirectional BiLSTM needs all 75 frames (no streaming); (2)~\emph{closed vocabulary:} 51-word CTC + 6-slot decoder cannot emit unseen words/free speech; (3)~\emph{fine articulation loss:} pooling $48{\times}96$ grayscale crops drives 85.5\% of word errors in prepositions/letters (1,210 \emph{at}/\emph{in} swaps; 84.25\% single-word failures); (4)~\emph{compute overhead:} 7-model inference multiplies cost $\sim$7$\times$; (5)~\emph{non-selective pooling:} breaks 240 correct commands (+14 color errors); (6)~\emph{fragile fine-tuning/BN shift:} last-stage tuning dropped to 68.79\% and fixed-BN full tuning slipped to 71.03\%; (7)~\emph{lower ceiling:} 5.44\% WER (27.57\% sentence error) trails stronger backbones (2.51\%--3.80\%); (8)~\emph{input sensitivity:} assumes pre-cropped 25\,fps grayscale ROIs with no color, pose, or rate invariance.
+
+\textbf{Experimental/scope limitations:} Intervals condition on four reused speakers (S1, S2, S20, S22) and five overlapping draws. The redistribution contrast (+0.473\,pp, $[-0.268,1.195]$) leaves reuse vs.\ coverage uncertain; few-shot selection used 100 extra validation labels/speaker; simultaneous validation CI ($[-0.278,2.213]$) spanned zero; and recordings are voiced studio clips (silent mouthing, webcams, and free speech untested).
+
+\section{Conclusion}
+Five clips raised validation exact accuracy by 14.59\,pp. At 100 clips, pair coverage and seven-model fusion raised benchmark exact accuracy from 70.69\% to 72.43\% (WER 5.64\% to 5.44\%), recovering 333 commands (18 jointly) while losing 240. Rather than claiming SOTA WER, we provide a controlled, reproducible framework for enrollment selection, hybrid adaptation, grammar-aware risk, and paired exact-command evaluation. Future work should test this framework on stronger backbones (Conformer, TCN, AV-HuBERT), fresh unseen speakers, causal streaming, and sub-5-minute coverage budgets.
+
+\IEEEtriggeratref{7}
+\def\IEEEbibitemsep{2.5pt}
+\begin{thebibliography}{99}\fontsize{7.8}{8.9}\selectfont
+\bibitem{assael} Y. M. Assael, B. Shillingford, S. Whiteson, and N. de Freitas, ``LipNet: End-to-end sentence-level lipreading,'' arXiv:1611.01599, 2016.
+\bibitem{xu} K. Xu, D. Li, N. Cassimatis, and X. Wang, ``LCANet: End-to-end lipreading with cascaded attention-CTC,'' in \emph{Proc. IEEE FG}, 2018, pp. 548--555.
+\bibitem{margam} D. K. Margam \emph{et al.}, ``LipReading with 3D-2D-CNN BLSTM-HMM and word-CTC models,'' arXiv:1906.12170, 2019.
+\bibitem{jeon} S. Jeon, A. Elsharkawy, and M. S. Kim, ``Lipreading architecture based on multiple CNNs for sentence-level VSR,'' \emph{Sensors}, 22(1):72, 2022.
+\bibitem{qu} L. Qu, C. Weber, and S. Wermter, ``LipSound2: Self-supervised pre-training for lip-to-speech reconstruction and lip reading,'' \emph{IEEE TNNLS}, 35(2):2772--2782, 2024.
+\bibitem{li} L. Li \emph{et al.}, ``Contrastive token-wise meta-learning for unseen performer visual temporal-aligned translation,'' in \emph{Findings ACL}, 2023, pp. 10993--11007.
+\bibitem{kandala} P. A. Kandala \emph{et al.}, ``Speaker adaptation for lip-reading using visual identity vectors,'' in \emph{Interspeech}, 2019, pp. 2758--2762.
+\bibitem{pad} M. Kim, H. Kim, and Y. M. Ro, ``Speaker-adaptive lip reading with user-dependent padding,'' in \emph{ECCV}, 2022, Table~2.
+\bibitem{luo} S. Luo, S. Yang, S. Shan, and X. Chen, ``Learning separable hidden unit contributions for speaker-adaptive VSR,'' in \emph{BMVC}, 2023, supp.\ Table~2.
+\bibitem{he} Y. He, L. Yang, H. Wang, Y. Zhu, and S. Wang, ``Speaker-adaptive lipreading via spatio-temporal information learning,'' in \emph{ICASSP}, 2024, pp. 10411--10415.
+\bibitem{kim} M. Kim, H.-I. Kim, and Y. M. Ro, ``Prompt tuning of DNNs for speaker-adaptive VSR,'' \emph{IEEE TPAMI}, 47(2):1042--1055, 2025.
+\bibitem{tcn} B. Martinez, P. Ma, S. Petridis, and M. Pantic, ``Lipreading using temporal convolutional networks,'' in \emph{ICASSP}, 2020, pp. 6314--6318.
+\bibitem{subword} K. R. Prajwal, T. Afouras, and A. Zisserman, ``Sub-word level lip reading with visual attention,'' in \emph{CVPR}, 2022.
+\bibitem{lira} P. Ma \emph{et al.}, ``LiRA: Learning visual speech representations from audio through self-supervision,'' in \emph{Interspeech}, 2021, pp. 3011--3015.
+\bibitem{avhubert} B. Shi \emph{et al.}, ``Learning audio-visual speech representation by masked multimodal cluster prediction,'' in \emph{ICLR}, 2022.
+\bibitem{braven} A. Haliassos \emph{et al.}, ``BRAVEn: Improving self-supervised pre-training for VSR and ASR,'' in \emph{ICASSP}, 2024.
+\bibitem{auto} P. Ma \emph{et al.}, ``Auto-AVSR: Audio-visual speech recognition with automatic labels,'' in \emph{ICASSP}, 2023.
+\bibitem{target} J.-X. Zhang \emph{et al.}, ``Target speaker lipreading by AV self-distillation pretraining and speaker adaptation,'' \emph{Expert Syst. Appl.}, 272:126741, 2025.
+\bibitem{vallr} M. Thomas, E. Fish, and R. Bowden, ``VALLR: Visual ASR language model for lip reading,'' in \emph{ICCV}, 2025.
+\bibitem{sif} Y. Li \emph{et al.}, ``Learning speaker-invariant visual features for lipreading,'' \emph{ACM TOMM}, 22(9):259, 2026.
+\bibitem{yuan} H. Yuan \emph{et al.}, ``Sequential viseme-driven VSR through dual-stream interactive neural architecture,'' \emph{Neural Netw.}, 198:108565, 2026.
+\bibitem{park} S. U. Park \emph{et al.}, ``Personalized Korean lipreading: Transfer, census and adaptation on OLKAVS,'' arXiv:2609.28988, 2026.
+\bibitem{adamw} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \emph{ICLR}, 2019.
+\end{thebibliography}
+\end{document}

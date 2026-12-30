@@ -1,0 +1,16 @@
+{
+  "id": "alekhya7gangopadhyay/m14-grid-kaggle",
+  "title": "M14 GRID Kaggle",
+  "code_file": "M14_GRID_Kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "dataset_sources": [
+    "jedidiahangekouakou/grid-corpus-dataset-for-training-lipnet",
+    "alekhya7gangopadhyay/m10-grid-weights"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,3 @@
+metric,estimate_pp,interval_pp
+Exact gain,+3.712,+3.069 to +4.374
+WER reduction,+0.866,+0.736 to +1.005

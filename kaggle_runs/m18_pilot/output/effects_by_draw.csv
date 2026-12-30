@@ -1,0 +1,13 @@
+speaker,draw,exact_gain_pp,wer_reduction_pp,comparison
+s14,1,-2.5,-0.625,M18 vs M17
+s14,2,0.0,0.0,M18 vs M17
+s25,1,-2.5,-0.4166666666666667,M18 vs M17
+s25,2,2.5,0.20833333333333334,M18 vs M17
+s4,1,3.75,0.4166666666666667,M18 vs M17
+s4,2,-1.25,-0.20833333333333334,M18 vs M17
+s14,1,0.0,0.0,M18 vs CTC fusion
+s14,2,0.0,0.20833333333333334,M18 vs CTC fusion
+s25,1,0.0,0.0,M18 vs CTC fusion
+s25,2,0.0,0.0,M18 vs CTC fusion
+s4,1,0.0,0.0,M18 vs CTC fusion
+s4,2,0.0,0.0,M18 vs CTC fusion

@@ -1,0 +1,27 @@
+{
+  "profile": "test",
+  "protocol": {
+    "version": "m17-1",
+    "code": "f4959fee4ef7a97f",
+    "manifest": "18e067f8f53531a9",
+    "cache": "1",
+    "seed": 42,
+    "shots": 100,
+    "adapter_lr": 0.01,
+    "adapter_penalty": 0.001,
+    "rank": 16,
+    "temporal": 16,
+    "scale": 0.25,
+    "draws": 5,
+    "beam": 8,
+    "risk_weight": 0.25,
+    "steps": 100,
+    "batch": 25,
+    "lr": 0.00065,
+    "dropout": 0.25,
+    "primary": "M17 vs Mean logits",
+    "target_exact": 85.0,
+    "target_wer_strict": 2.7
+  },
+  "protocol_id": "9d5672bbe5b1c715"
+}

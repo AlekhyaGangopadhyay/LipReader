@@ -1,0 +1,4 @@
+method,exact,wer,exact_reached,wer_reached,both
+Mean logits,78.22474281897128,3.987223335560009,False,False,False
+Redistributed,79.17154308617235,3.851636606546426,False,False,False
+M17,79.3855177020708,3.7692807837898017,False,False,False

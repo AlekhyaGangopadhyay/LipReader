@@ -1,0 +1,8 @@
+split,speaker,unique_enrollment,in_all_draws,min_shared,mean_shared,max_shared
+Validation,s14,321,0,19,23.0,28
+Validation,s25,318,0,16,23.5,35
+Validation,s4,310,0,22,24.9,30
+Benchmark,s1,341,0,12,19.0,29
+Benchmark,s2,323,2,18,22.6,28
+Benchmark,s20,325,0,20,22.7,28
+Benchmark,s22,333,0,15,20.8,26

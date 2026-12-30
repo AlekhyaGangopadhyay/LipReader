@@ -1,0 +1,11 @@
+LICENSE text eol=crlf
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+**/features/**/values.npy filter=lfs diff=lfs merge=lfs -text
+/M10_GRID_weights.zip filter=lfs diff=lfs merge=lfs -text
+/m10_offline_cp313.zip filter=lfs diff=lfs merge=lfs -text
+/m8_val_f03e4563ebce.zip filter=lfs diff=lfs merge=lfs -text
+/kaggle_runs/*/output/m15b_*.zip filter=lfs diff=lfs merge=lfs -text
+/kaggle_runs/*/output/m17_*.zip filter=lfs diff=lfs merge=lfs -text
+/kaggle_runs/*/output/m19_*.zip filter=lfs diff=lfs merge=lfs -text

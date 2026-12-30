@@ -1,0 +1,41 @@
+video,reference,mode,task,pair,block
+session2/sentence14_spoken.mp4,I would like some tea,spoken,sentence,sentence14,1
+session2/sentence05_mouthed.mp4,Where did you put the keys,mouthed,sentence,sentence05,1
+session2/sentence12_spoken.mp4,How much does this ticket cost,spoken,sentence,sentence12,1
+session2/word03_mouthed.mp4,coffee,mouthed,word,word03,1
+session2/sentence02_spoken.mp4,I left my bag on the bus,spoken,sentence,sentence02,1
+session2/sentence08_mouthed.mp4,The phone is on the table,mouthed,sentence,sentence08,1
+session2/sentence04_spoken.mp4,Please bring me a glass of water,spoken,sentence,sentence04,1
+session2/sentence15_mouthed.mp4,Do you remember his name,mouthed,sentence,sentence15,1
+session2/sentence10_spoken.mp4,I need a little more time,spoken,sentence,sentence10,1
+session2/sentence01_mouthed.mp4,Can you open the window,mouthed,sentence,sentence01,1
+session2/sentence06_spoken.mp4,My sister lives near the station,spoken,sentence,sentence06,1
+session2/word04_mouthed.mp4,maybe,mouthed,word,word04,1
+session2/sentence09_spoken.mp4,Could you turn down the music,spoken,sentence,sentence09,1
+session2/sentence07_mouthed.mp4,We can go for a walk tomorrow,mouthed,sentence,sentence07,1
+session2/sentence03_spoken.mp4,The meeting starts after lunch,spoken,sentence,sentence03,1
+session2/word01_mouthed.mp4,paper,mouthed,word,word01,1
+session2/word05_spoken.mp4,tomorrow,spoken,word,word05,1
+session2/sentence11_mouthed.mp4,The children are playing outside,mouthed,sentence,sentence11,1
+session2/word02_spoken.mp4,baby,spoken,word,word02,1
+session2/sentence13_mouthed.mp4,She will call you in the morning,mouthed,sentence,sentence13,1
+session2/word03_spoken.mp4,coffee,spoken,word,word03,2
+session2/sentence02_mouthed.mp4,I left my bag on the bus,mouthed,sentence,sentence02,2
+session2/sentence08_spoken.mp4,The phone is on the table,spoken,sentence,sentence08,2
+session2/sentence04_mouthed.mp4,Please bring me a glass of water,mouthed,sentence,sentence04,2
+session2/sentence15_spoken.mp4,Do you remember his name,spoken,sentence,sentence15,2
+session2/sentence10_mouthed.mp4,I need a little more time,mouthed,sentence,sentence10,2
+session2/sentence01_spoken.mp4,Can you open the window,spoken,sentence,sentence01,2
+session2/sentence06_mouthed.mp4,My sister lives near the station,mouthed,sentence,sentence06,2
+session2/word04_spoken.mp4,maybe,spoken,word,word04,2
+session2/sentence09_mouthed.mp4,Could you turn down the music,mouthed,sentence,sentence09,2
+session2/sentence07_spoken.mp4,We can go for a walk tomorrow,spoken,sentence,sentence07,2
+session2/sentence03_mouthed.mp4,The meeting starts after lunch,mouthed,sentence,sentence03,2
+session2/word01_spoken.mp4,paper,spoken,word,word01,2
+session2/word05_mouthed.mp4,tomorrow,mouthed,word,word05,2
+session2/sentence11_spoken.mp4,The children are playing outside,spoken,sentence,sentence11,2
+session2/word02_mouthed.mp4,baby,mouthed,word,word02,2
+session2/sentence13_spoken.mp4,She will call you in the morning,spoken,sentence,sentence13,2
+session2/sentence14_mouthed.mp4,I would like some tea,mouthed,sentence,sentence14,2
+session2/sentence05_spoken.mp4,Where did you put the keys,spoken,sentence,sentence05,2
+session2/sentence12_mouthed.mp4,How much does this ticket cost,mouthed,sentence,sentence12,2

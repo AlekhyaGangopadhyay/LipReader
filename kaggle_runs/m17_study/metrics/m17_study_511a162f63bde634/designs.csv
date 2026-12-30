@@ -1,0 +1,10 @@
+speaker,design,coverage,at_in_coverage,unique_clips,shared
+s14,original,72.0,35.2,321,23.0
+s14,redistribute,82.4,40.6,321,23.0
+s14,cover,98.0,49.0,313,28.6
+s25,original,69.4,33.8,318,23.5
+s25,redistribute,79.2,39.4,318,23.5
+s25,cover,98.0,48.8,306,28.0
+s4,original,71.6,34.8,310,24.9
+s4,redistribute,79.2,38.4,310,24.9
+s4,cover,96.0,47.4,301,26.8

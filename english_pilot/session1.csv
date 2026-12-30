@@ -1,0 +1,21 @@
+video,reference,mode,task,pair,block
+session1/enroll08_spoken.mp4,Will it rain this evening,spoken,enroll,enroll08,1
+session1/enroll01_mouthed.mp4,Let me know when you arrive,mouthed,enroll,enroll01,1
+session1/enroll05_spoken.mp4,I usually travel by train,spoken,enroll,enroll05,1
+session1/enroll04_mouthed.mp4,That jacket looks very warm,mouthed,enroll,enroll04,1
+session1/enroll06_spoken.mp4,The door is still locked,spoken,enroll,enroll06,1
+session1/enroll10_mouthed.mp4,Do you have a spare pen,mouthed,enroll,enroll10,1
+session1/enroll09_spoken.mp4,My friend likes to cook,spoken,enroll,enroll09,1
+session1/enroll07_mouthed.mp4,Please show me the picture,mouthed,enroll,enroll07,1
+session1/enroll03_spoken.mp4,How far is the nearest shop,spoken,enroll,enroll03,1
+session1/enroll02_mouthed.mp4,We bought some fresh fruit,mouthed,enroll,enroll02,1
+session1/enroll04_spoken.mp4,That jacket looks very warm,spoken,enroll,enroll04,2
+session1/enroll06_mouthed.mp4,The door is still locked,mouthed,enroll,enroll06,2
+session1/enroll10_spoken.mp4,Do you have a spare pen,spoken,enroll,enroll10,2
+session1/enroll09_mouthed.mp4,My friend likes to cook,mouthed,enroll,enroll09,2
+session1/enroll07_spoken.mp4,Please show me the picture,spoken,enroll,enroll07,2
+session1/enroll03_mouthed.mp4,How far is the nearest shop,mouthed,enroll,enroll03,2
+session1/enroll02_spoken.mp4,We bought some fresh fruit,spoken,enroll,enroll02,2
+session1/enroll08_mouthed.mp4,Will it rain this evening,mouthed,enroll,enroll08,2
+session1/enroll01_spoken.mp4,Let me know when you arrive,spoken,enroll,enroll01,2
+session1/enroll05_mouthed.mp4,I usually travel by train,mouthed,enroll,enroll05,2

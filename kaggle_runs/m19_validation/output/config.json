@@ -1,0 +1,37 @@
+{
+  "version": "m19-1",
+  "code": "d6edcb91f83c75e6",
+  "manifest": "18e067f8f53531a9",
+  "cache": "1",
+  "seed": 42,
+  "shots": 100,
+  "design": "cover",
+  "teacher": "511a162f63bde634",
+  "letter": "55b15151ff51bd87",
+  "beam": 8,
+  "draws": 2,
+  "sequence": [
+    100,
+    25,
+    0.00065,
+    2
+  ],
+  "spec": {
+    "repeats": 3,
+    "epochs": 22,
+    "batch": 40,
+    "source_lr": 0.0014,
+    "adapt_lr": 0.00025,
+    "steps": 32,
+    "window": 23,
+    "crop": 19,
+    "weight": 0.75,
+    "seed": 177
+  },
+  "source": "75244db19afda2aa",
+  "target_exact": 85.0,
+  "target_wer_strict": 2.7,
+  "primary": "M19 vs M17 on remaining validation clips",
+  "profile": "validation",
+  "selection": "8dbd4434f91457e9"
+}

@@ -1,0 +1,13 @@
+control,slot,fixed,broken,net
+M17,Command,0,0,0
+M17,Color,0,0,0
+M17,Preposition,49,36,13
+M17,Letter,30,26,4
+M17,Digit,0,0,0
+M17,Ending,0,0,0
+Adapted only,Command,0,0,0
+Adapted only,Color,0,0,0
+Adapted only,Preposition,0,0,0
+Adapted only,Letter,30,26,4
+Adapted only,Digit,0,0,0
+Adapted only,Ending,0,0,0

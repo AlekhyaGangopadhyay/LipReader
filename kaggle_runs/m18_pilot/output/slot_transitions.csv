@@ -1,0 +1,13 @@
+control,slot,fixed,broken,net
+M17,Command,0,0,0
+M17,Color,0,1,-1
+M17,Preposition,5,11,-6
+M17,Letter,6,2,4
+M17,Digit,0,1,-1
+M17,Ending,1,0,1
+CTC fusion,Command,0,0,0
+CTC fusion,Color,0,0,0
+CTC fusion,Preposition,0,0,0
+CTC fusion,Letter,1,0,1
+CTC fusion,Digit,0,0,0
+CTC fusion,Ending,0,0,0

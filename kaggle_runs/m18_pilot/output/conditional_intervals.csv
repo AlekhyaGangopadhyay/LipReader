@@ -1,0 +1,3 @@
+metric,estimate,conditional_low,conditional_high
+exact_gain_pp,0.0,-1.875,1.875
+wer_reduction_pp,-0.10416666666666667,-0.45138888888888884,0.24305555555555558
